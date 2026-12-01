@@ -11,7 +11,8 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     <a href="home.php">terug naar startpagina</a> 
     <?php
     die();
-} else
+}
+
 $userid = $_SESSION['loggedInWerkgever'];
 
 $account_info = $pdo->query('SELECT * FROM users');
@@ -22,6 +23,19 @@ $locations->execute();
 
 $inchecklist = $pdo->query('SELECT * FROM check_logs');
 $inchecklist->execute();
+
+if (isset($_POST['aanpassen'])) {
+    $_SESSION['location_id'] = $_POST['location_id'];
+    header("location: edit_locations.php");
+    exit();
+}
+
+if (isset($_POST['delete'])) {
+    $location_delete = $pdo->prepare('DELETE FROM `locations` where location_id = :id');
+    $location_delete->bindParam('id', $_POST['location_id']);
+    $location_delete->execute();
+    header("location: admin_overview_page.php");
+}
 
 ?>
 <!DOCTYPE html>
@@ -83,7 +97,7 @@ $inchecklist->execute();
         </tr>
         <?php foreach ($account_info as $A) {?>
             <tr>
-                <td><?= $A['userid'] ?></td>
+                <td><?= $A['user_id'] ?></td>
                 <td><?= $A['voornaam'] ?></td>
                 <td><?= $A['achternaam'] ?></td>
                 <td><?= $A['persoon'] ?></td>
@@ -99,13 +113,21 @@ $inchecklist->execute();
             <th>locatie id</th>
             <th>locatie naam</th>
             <th>veiligheids instructie</th>
+            <th>acties</th>
         </tr>
             <?php
                 foreach ($locations as $a) {?>
                     <tr>
-                        <td><?= $a['locationid'] ?></td>
+                        <td><?= $a['location_id'] ?></td>
                         <td><?= $a['location'] ?> </td>
                         <td><?= $a['safety_instructions']?></td>
+                        <td>
+                        <form method="post">
+                        <input type="hidden" name="location_id" value="<?= $a['location_id'] ?>">
+                        <input type="submit" name="aanpassen" value="aanpassen">
+                        <input type = submit name="delete" value="delete"></td>
+                        
+                        </form>
             <?php } ?>
     </table>
     <a href="location_add.php"> locatie toevoegen</a>

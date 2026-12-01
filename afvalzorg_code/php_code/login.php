@@ -52,22 +52,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $statement->bindParam(':location', $location);
             $statement->bindParam(':user_id', $user['user_id']);
             $statement->execute();
+            
 
             if ($user['persoon'] == "werknemer") {
                 $_SESSION['loggedInWerknemer'] = $user['user_id'];
-                header("Location: instructie.php?user_id=" . $user['user_id']);
+                header("Location: instructie.php");
                 exit();
             } elseif ($user['persoon'] == "chauffeur") {
                 $_SESSION['loggedInChauffeur'] = $user['user_id'];
-                header("Location: instructie.php?user_id=" . $user['user_id']);
+                header("Location: instructie.php");
                 exit();
             } elseif ($user['persoon'] == "leverancier") {
                 $_SESSION['loggedInLeverancier'] = $user['user_id'];
-                header("Location: instructie.php?user_id=" . $user['user_id']);
+                header("Location: instructie.php");
                 exit();
             } elseif ($user['persoon'] == "werkgever") {
                 $_SESSION['loggedInWerkgever'] = $user['user_id'];
-                header("Location: instructie.php?user_id=" . $user['user_id']);
+                header("Location: instructie.php");
                 exit();            
             } else {
                 $registerError = "registreer in de registratie-pagina!";
