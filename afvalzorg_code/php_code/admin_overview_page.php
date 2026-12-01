@@ -51,7 +51,6 @@ if (isset($_POST['delete'])) {
 <body>
     <div class="navbar">
         <a href="home.php" id="navbarbegin">home</a>
-        <a href="??">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
         <a href="admin_overview_page.php">admin page</a>
