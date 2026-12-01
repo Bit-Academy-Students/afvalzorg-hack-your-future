@@ -19,7 +19,7 @@ $wachtwoordError = "";
 $bevestigWachtwoordError = "";
 $onjuisteWachtwoordError = "";
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (isset($_POST['register'])) {
 
     if (empty($_POST['voornaam'])) {
         $nameError = "Naam kan niet leeg zijn!";
@@ -111,6 +111,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
+if (isset($_POST['return'])) {
+    header('location: login.php');
+    exit();
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -149,7 +155,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             Wachtwoord bevestigen <input type="password" id="passwordconfirm" name="passwordconfirm" maxlength="50" minlength="8">
             <span class="error">* <?php echo $bevestigWachtwoordError; ?></span><br><br>
             <span class="error">* <?php echo $onjuisteWachtwoordError; ?></span><br><br>
-            <input type="submit" value="Registreren">
+            <input type="submit" name="register" value="Registreren">
+            <input type="submit" name="return" value="return">
         </form>
     </div>
 </body>

@@ -14,6 +14,12 @@ if (isset($_POST['confirm'])) {
     header('location: admin_overview_page.php');
     exit();
 }
+
+if (isset($_POST['return'])) {
+    header('location: admin_overview_page.php');
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -42,6 +48,7 @@ if (isset($_POST['confirm'])) {
             <label for="safety_instr"> veiligheids instructie</label>
             <input type="text" name="safety_instr">
             <input type="submit" name="confirm" value="toevoegen">
+            <input type="submit" name="return" value="return">
         </form>
     </div>
 </body>
