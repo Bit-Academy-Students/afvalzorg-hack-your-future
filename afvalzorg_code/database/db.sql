@@ -31,6 +31,14 @@ CREATE TABLE locations (
     safety_instructions TEXT
 );
 
+CREATE TABLE user_instruction_signatures (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    instruction_id INT NOT NULL,
+    signed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    accepted BOOLEAN NOT NULL DEFAULT TRUE
+);
+
 INSERT INTO `locations` (`location`, `safety_instructions`) VALUES 
 ('Nauerna', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vel lorem leo. Vestibulum et urna pulvinar, scelerisque nunc id, fermentum orci. Vivamus congue nunc dolor, in scelerisque elit tempor non. Vivamus nec interdum lacus, sagittis tincidunt arcu. Vestibulum sollicitudin porttitor mollis. '),
 ('de liede', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vel lorem leo. Vestibulum et urna pulvinar, scelerisque nunc id, fermentum orci. Vivamus congue nunc dolor, in scelerisque elit tempor non. Vivamus nec interdum lacus, sagittis tincidunt arcu. Vestibulum sollicitudin porttitor mollis.');

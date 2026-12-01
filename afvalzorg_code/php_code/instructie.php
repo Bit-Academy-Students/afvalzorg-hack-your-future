@@ -1,4 +1,5 @@
-<?php 
+
+<?php
 
 session_start();
 
@@ -22,25 +23,76 @@ $locationinstruction->bindParam(':location', $location);
 $locationinstruction->execute();
 $instructions = $locationinstruction->fetch();
 
+$melding = "";
+
+if (isset($_POST['ondertekenen']) && $instructions) {
+
+    $instruction_id = $instructions['id'];
+
+    $checkSignature = $pdo->prepare("
+        SELECT id
+        FROM user_instruction_signatures
+        WHERE user_id = :user_id
+        AND instruction_id = :instruction_id
+        AND signed_at >= CURDATE()
+        AND signed_at < CURDATE() + INTERVAL 1 DAY
+        LIMIT 1
+    ");
+
+    $checkSignature->execute([
+        ':user_id' => $user_id,
+        ':instruction_id' => $instruction_id
+    ]);
+
+    $signature = $checkSignature->fetch();
+
+    if ($signature) {
+
+        $melding = "Je hebt deze veiligheidsinstructie vandaag al ondertekend.";
+
+    } elseif (isset($_POST['accepted'])) {
+
+        $insertSignature = $pdo->prepare("
+            INSERT INTO user_instruction_signatures
+            (user_id, instruction_id, accepted)
+            VALUES (:user_id, :instruction_id, 1)
+        ");
+
+        $insertSignature->execute([
+            ':user_id' => $user_id,
+            ':instruction_id' => $instruction_id
+        ]);
+
+        $melding = "Je hebt de veiligheidsinstructie succesvol ondertekend!";
+
+    } else {
+
+        $melding = "Je moet eerst akkoord gaan met de veiligheidsverklaring.";
+
+    }
+}
+
 ?>
+
 <!DOCTYPE html>
 <html lang="nl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Veiligheidsinstructie</title>
     <script src="../js_code/instructie.js" defer></script>
     <link rel="stylesheet" href="../css_code/instructie.css">
 </head>
 
 <body id="body">
+
     <div class="navbar">
     </div>
 
     <div class="instructie-container">
-        <h1>veiligheids instructie</h1>
-        <p>druk op de locatie waar u bent en bekijk de veiligheids instructies</p>
+        <h1>Veiligheidsinstructie</h1>
+        <p>Druk op de locatie waar u bent en bekijk de veiligheidsinstructies.</p>
     </div>
 
     <div class="locatie-buttons">
@@ -57,13 +109,51 @@ $instructions = $locationinstruction->fetch();
 
     <div id="instructiepopup" class="popup-instructie">
         <div class="popup-box">
-            <h2>veiligheids instructie</h2>
-            <p><?php echo htmlspecialchars(
-                    $instructions['safety_instructions'] ?? 'Geen instructies gevonden voor deze locatie.');
-                ?></p>
-            <button id="sluit-popup" onclick="window.location.href='incheck.html'">doorgaan</button>
+
+            <h2>Veiligheidsinstructie</h2>
+
+            <p>
+                <?php echo htmlspecialchars(
+                    $instructions['safety_instructions'] ?? 'Geen instructies gevonden voor deze locatie.'
+                ); ?>
+            </p>
+
+            <h2>Veiligheidsfilmpje</h2>
+
+            <video id="safetyVideo" width="400" controls>
+                <source src="mov_bbb.mp4" type="video/mp4">
+                Je browser ondersteunt deze video niet.
+            </video>
+
+            <form method="POST">
+
+                <h2>Digitale ondertekening</h2>
+
+                <p>
+                    Ik verklaar dat ik de veiligheidsinstructie heb gelezen,
+                    het veiligheidsfilmpje heb bekeken en de veiligheidsregels begrijp.
+                </p>
+
+                <label>
+                    <input type="checkbox" name="accepted" value="1">
+                    Ik ga akkoord met de veiligheidsverklaring.
+                </label>
+
+                <br><br>
+
+                <button type="submit" name="ondertekenen">
+                    Ondertekenen
+                </button>
+
+            </form>
+
+            <p>
+                <?php echo htmlspecialchars($melding); ?>
+            </p>
+
         </div>
     </div>
+
 </body>
 
 </html>
