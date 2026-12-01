@@ -21,18 +21,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $emailError = "Ongeldig emailadres!";
     } else {
         $email = $_POST['email'];
+        echo "email validated";
     }
 
     if (empty($_POST['password'])) {
         $passwordError = "Wachtwoord kan niet leeg zijn!";
     } else {
         $password = $_POST['password'];
+        echo "password correct";
     }
 
     if (empty($_POST['location'])) {
         $locationError = "Kies een locatie!";
     } else {
         $location = $_POST['location'];
+        echo "location validated";
     }
 
     $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
@@ -92,4 +95,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
         <p><a href="register.php">Registreren</a></p>
     </body>
-</html>
+</html> 
