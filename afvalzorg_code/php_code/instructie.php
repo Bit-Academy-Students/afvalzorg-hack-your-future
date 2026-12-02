@@ -27,7 +27,7 @@ $melding = "";
 
 if (isset($_POST['ondertekenen']) && $instructions) {
 
-    $instruction_id = $instructions['id'];
+    $instruction_id = $instructions['locationid'];
 
     $checkSignature = $pdo->prepare("
         SELECT id
