@@ -18,19 +18,9 @@ CREATE TABLE users (
 CREATE TABLE `locations` (
     locationid MEDIUMINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     location varchar(255) NOT NULL,
-    safety_instr TEXT
+    safety_instructions TEXT
 );
 
-INSERT INTO `locations` (`location`, `safety_instr`) VALUES 
-('Wieringermeer', 'dit is Wieringermeer. '),
-('Nauerna', 'dit is Nauerna. '),
-('Het Groene Schip', 'dit is Het Groene Schip. '),
-('De Liede', 'dit is De Liede. '),
-('Zeeasterweg', 'dit is Zeeasterweg. '),
-('Geldermalsen', 'dit is Geldermalsen. '),
-('Neer', 'dit is Neer. '),
-('Brunssum', 'dit is Brunssum. '),
-('Belvédère Maastricht', 'dit is Belvédère Maastricht. ');
 
 CREATE TABLE `check_logs` (
     id MEDIUMINT AUTO_INCREMENT PRIMARY KEY,

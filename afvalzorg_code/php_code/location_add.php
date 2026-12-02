@@ -45,7 +45,7 @@ if (isset($_POST['return'])) {
         <form method="post">
             <label for="location_name"> locatie</label>
             <input type="text" name="location_name" placeholder="Ex: Zaandam">
-            <label for="safety_instr"> veiligheids instructie</label>
+            <label for="safety_instructions"> veiligheids instructie</label>
             <input type="text" name="safety_instr">
             <input type="submit" name="confirm" value="toevoegen">
             <input type="submit" name="return" value="return">
