@@ -38,7 +38,7 @@ if (!isset($_SESSION['verified'])){
         <a href="??">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
-        <a href="admin_overview_page.php">admin page</a>
+        <a href="admin_overview_page.php">admin pagina</a>
         <?php } ?>
         <div class="dropdown">
             <button class="dropbtn">taal v

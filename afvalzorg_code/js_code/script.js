@@ -9,7 +9,7 @@ const popUpDe = document.getElementById("popUpDe")
 
 const body = document.getElementById("body");
 
-const elementen = body.querySelectorAll("h1, p, footer");
+const elementen = body.querySelectorAll("h1, p, footer, a, button");
 const origineleTeksten = [];
 
 elementen.forEach(function(element) {
