@@ -35,14 +35,14 @@ $inchecklist = $pdo->query('SELECT * FROM check_logs');
 $inchecklist->execute();
 
 if (isset($_POST['aanpassen'])) {
-    $_SESSION['locationid'] = $_POST['locationid'];
+    $_SESSION['location_id'] = $_POST['location_id'];
     header("location: edit_locations.php");
     exit();
 }
 
 if (isset($_POST['delete'])) {
-    $location_delete = $pdo->prepare('DELETE FROM `locations` where locationid = :id');
-    $location_delete->bindParam('id', $_POST['locationid']);
+    $location_delete = $pdo->prepare('DELETE FROM `locations` where location_id = :id');
+    $location_delete->bindParam('id', $_POST['location_id']);
     $location_delete->execute();
     header("location: admin_overview_page.php");
 }
@@ -61,7 +61,6 @@ if (isset($_POST['delete'])) {
 <body>
     <div class="navbar">
         <a href="home.php" id="navbarbegin">home</a>
-        <a href="??">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
         <a href="admin_overview_page.php">admin page</a>
@@ -78,21 +77,6 @@ if (isset($_POST['delete'])) {
         </div>
     </div>
 
-    <div id="mijnPopup" class="popup-overlay">
-        <div class="popup-box">
-            <h2>kiez je taal</h2>
-            <h2>Wählen Sie Ihre Sprache</h2>
-            <h2>choose your language</h2>
-            <button id="popUpNl" onclick="sluitPopup()" >
-                <img class="taal-pop-up" src="../images/nederland.png" alt="nederland">
-            </button>
-            <button id="popUpDe" onclick="sluitPopup()">
-                <img class="taal-pop-up" src="../images/duitsland.png" alt="duitsland">
-            </button>
-            <button id="popUpEn" onclick="sluitPopup()">
-                <img class="taal-pop-up" src="../images/engels.png" alt="engels">
-            </button>
-        </div>
 </div>
 <div class="row">
     <div class="column">
@@ -107,7 +91,7 @@ if (isset($_POST['delete'])) {
         </tr>
         <?php foreach ($account_info as $A) {?>
             <tr>
-                <td><?= $A['userid'] ?></td>
+                <td><?= $A['user_id'] ?></td>
                 <td><?= $A['voornaam'] ?></td>
                 <td><?= $A['achternaam'] ?></td>
                 <td><?= $A['persoon'] ?></td>
@@ -128,19 +112,19 @@ if (isset($_POST['delete'])) {
             <?php
                 foreach ($locations as $a) {?>
                     <tr>
-                        <td><?= $a['locationid'] ?></td>
+                        <td><?= $a['location_id'] ?></td>
                         <td><?= $a['location'] ?> </td>
-                        <td><?= $a['safety_instr']?></td>
+                        <td><?= $a['safety_instructions']?></td>
                         <td>
                         <form method="post">
-                        <input type="hidden" name="locationid" value="<?= $a['locationid'] ?>">
+                        <input type="hidden" name="location_id" value="<?= $a['location_id'] ?>">
                         <input type="submit" name="aanpassen" value="aanpassen">
                         <input type = submit name="delete" value="delete"></td>
                         
                         </form>
             <?php } ?>
     </table>
-    <a href="location_add.php"> locatie toevoegen</a>
+    <button onclick="window.location.href='location_add.php'"> locatie toevoegen</button>
     </div>
     <div class="column">
     <table>
@@ -156,7 +140,7 @@ if (isset($_POST['delete'])) {
             foreach ($inchecklist as $a) {?>
                 <tr>
                     <td><?= $a['id'] ?></td>
-                    <td><?= $a['userid'] ?></td>
+                    <td><?= $a['user_id'] ?></td>
                     <td><?= $a['action'] ?></td>
                     <td><?= $a['created_at'] ?></td>
                     <td><?= $a['location'] ?></td>

@@ -9,6 +9,10 @@ if (!isset($_SESSION['loggedin'])) {
 }
 
 $userid = $_SESSION['loggedin'];
+if (!isset($_SESSION['verified'])){
+    header("Location:instructie.php");
+    exit;
+}
 
 $rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE userid = :id');
 $rollcheck_query->bindParam('id', $userid);
@@ -33,7 +37,7 @@ $rollcheck_result = $rollcheck_query->fetch();
         <a href="??">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if ($rollcheck_result['persoon'] == 'werkgever') {?>
-            <a href="admin_overview_page.php">admin page</a>
+            <a href="admin_overview_page.php">admin pagina</a>
         <?php } ?>
         <div class="dropdown">
             <button class="dropbtn">taal v
@@ -69,6 +73,7 @@ $rollcheck_result = $rollcheck_query->fetch();
     <p>op mijn website kan je de talen aanpassen</p>
 
     <footer>medemogelijk gemaakt door mijzelf</footer>
+    <script src="../js_code/script.js"></script>
 </body>
 
 </html>
