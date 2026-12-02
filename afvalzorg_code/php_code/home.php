@@ -14,10 +14,10 @@ if ($login_succesful == 'no') {
     die();
 }
 
-//if (!isset($_SESSION['loggedin'])) {
-//    header ("location: login.php");
-//    die();
-//}
+if (!isset($_SESSION['verified'])){
+    header("Location:instructie.php");
+    exit;
+}
 
 ?>
 
@@ -74,6 +74,7 @@ if ($login_succesful == 'no') {
     <p>op mijn website kan je de talen aanpassen</p>
 
     <footer>medemogelijk gemaakt door mijzelf</footer>
+    <script src="../js_code/script.js"></script>
 </body>
 
 </html>

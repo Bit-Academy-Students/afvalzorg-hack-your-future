@@ -1,11 +1,11 @@
-DROP DATABASE IF EXISTS `afvalzorg`;
+DROP DATABASE IF EXISTS afvalzorg;
 
-CREATE DATABASE `afvalzorg`;
+CREATE DATABASE afvalzorg;
 
-USE `afvalzorg`;
+USE afvalzorg;
 
-CREATE TABLE `users` (
-    userid MEDIUMINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE users (
+    user_id MEDIUMINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     voornaam TEXT NOT NULL,
     achternaam TEXT NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -34,10 +34,18 @@ INSERT INTO `locations` (`location`, `safety_instr`) VALUES
 
 CREATE TABLE `check_logs` (
     id MEDIUMINT AUTO_INCREMENT PRIMARY KEY,
-    userid MEDIUMINT NOT NULL,
+    user_id MEDIUMINT NOT NULL,
     action enum('checkin', 'checkout') NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     location varchar(255) NOT NULL,
 
-    FOREIGN KEY (userid) REFERENCES users(userid)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_instruction_signatures (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    instruction_id INT NOT NULL,
+    signed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    accepted BOOLEAN NOT NULL DEFAULT TRUE
 );

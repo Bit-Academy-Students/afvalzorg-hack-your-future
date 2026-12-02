@@ -21,21 +21,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $emailError = "Ongeldig emailadres!";
     } else {
         $email = $_POST['email'];
-        echo "email validated";
     }
 
     if (empty($_POST['password'])) {
         $passwordError = "Wachtwoord kan niet leeg zijn!";
     } else {
         $password = $_POST['password'];
-        echo "password correct";
     }
 
     if (empty($_POST['location'])) {
         $locationError = "Kies een locatie!";
     } else {
         $location = $_POST['location'];
-        echo "location validated";
     }
 
     $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
@@ -51,31 +48,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         empty($locationError)
     ) {
         if ($user && password_verify($password, $user['password'])) {
-            $statement = $pdo->prepare("UPDATE users SET location = :location WHERE userid = :userid");
+            $statement = $pdo->prepare("UPDATE users SET location = :location WHERE user_id = :user_id");
             $statement->bindParam(':location', $location);
-            $statement->bindParam(':userid', $user['userid']);
+            $statement->bindParam(':user_id', $user['user_id']);
             $statement->execute();
             
-            // $_SESSION['loggedin'] = $user['id'];
-            // header("location: home.php");
-            //exit();
 
             if ($user['persoon'] == "werknemer") {
-                $_SESSION['loggedInWerknemer'] = $user['userid'];
-                header("Location: home.php");
-                exit(); 
+                $_SESSION['loggedInWerknemer'] = $user['user_id'];
+                header("Location: instructie.php");
+                exit();
             } elseif ($user['persoon'] == "chauffeur") {
-                $_SESSION['loggedInChauffeur'] = $user['userid'];
-                header("Location: home.php");
+                $_SESSION['loggedInChauffeur'] = $user['user_id'];
+                header("Location: instructie.php");
                 exit();
             } elseif ($user['persoon'] == "leverancier") {
-                $_SESSION['loggedInLeverancier'] = $user['userid'];
-                header("Location: home.php");
+                $_SESSION['loggedInLeverancier'] = $user['user_id'];
+                header("Location: instructie.php");
                 exit();
             } elseif ($user['persoon'] == "werkgever") {
-                $_SESSION['loggedInWerkgever'] = $user['userid'];
-                header("Location: home.php");
-                exit();
+                $_SESSION['loggedInWerkgever'] = $user['user_id'];
+                header("Location: instructie.php");
+                exit();            
             } else {
                 $registerError = "registreer in de registratie-pagina!";
             }
@@ -108,6 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 email <input type="email" id="email" name="email">
                 <span class="error">* <?php echo $emailError; ?></span><br><br>
                 password <input type="password" id="password" name="password" maxlength="50" minlength="8">
+                <span class="error"><?php echo $passwordError;?></span><br><br>
                 Locatie <select name="location" id="location">
                     <option value="">Kies een locatie</option>
                     <?php foreach ($locations as $location) { ?>
