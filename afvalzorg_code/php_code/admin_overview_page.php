@@ -51,7 +51,6 @@ if (isset($_POST['delete'])) {
 <body>
     <div class="navbar">
         <a href="home.php" id="navbarbegin">home</a>
-        <a href="??">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
         <a href="admin_overview_page.php">admin page</a>
@@ -68,21 +67,6 @@ if (isset($_POST['delete'])) {
         </div>
     </div>
 
-    <div id="mijnPopup" class="popup-overlay">
-        <div class="popup-box">
-            <h2>kiez je taal</h2>
-            <h2>Wählen Sie Ihre Sprache</h2>
-            <h2>choose your language</h2>
-            <button id="popUpNl" onclick="sluitPopup()" >
-                <img class="taal-pop-up" src="../images/nederland.png" alt="nederland">
-            </button>
-            <button id="popUpDe" onclick="sluitPopup()">
-                <img class="taal-pop-up" src="../images/duitsland.png" alt="duitsland">
-            </button>
-            <button id="popUpEn" onclick="sluitPopup()">
-                <img class="taal-pop-up" src="../images/engels.png" alt="engels">
-            </button>
-        </div>
 </div>
 <div class="row">
     <div class="column">
@@ -130,7 +114,7 @@ if (isset($_POST['delete'])) {
                         </form>
             <?php } ?>
     </table>
-    <a href="location_add.php"> locatie toevoegen</a>
+    <button onclick="window.location.href='location_add.php'"> locatie toevoegen</button>
     </div>
     <div class="column">
     <table>
