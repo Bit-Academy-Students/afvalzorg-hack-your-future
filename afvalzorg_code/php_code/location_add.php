@@ -24,7 +24,7 @@ if (isset($_POST['confirm'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="../js_code/script.js" defer></script>
-    <link rel="stylesheet" href="../css_code/style.css">
+    <link rel="stylesheet" href="../css_code/add.css">
     <link rel="stylesheet" href="../css_code/admin.css">
 </head>
 
