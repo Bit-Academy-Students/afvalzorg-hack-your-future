@@ -17,6 +17,9 @@ $getlocation->bindParam(':user_id', $user_id);
 $getlocation->execute();
 $location = $getlocation->fetchColumn();
 
+$statement = $pdo->prepare("SELECT * FROM users");
+$statement->execute();
+$user = $statement->fetch();
 
 $locationinstruction = $pdo->prepare("SELECT * FROM locations WHERE location = :location");
 $locationinstruction->bindParam(':location', $location);
@@ -64,6 +67,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
         ]);
 
         $melding = "Je hebt de veiligheidsinstructie succesvol ondertekend!";
+        $user = $_SESSION['half_verified'];
 
     } else {
 

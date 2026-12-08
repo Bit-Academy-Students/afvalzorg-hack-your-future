@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <form method="POST">
-        <button class="incheck-button">INCHECK</button>
+        <button type="submit" class="incheck-button" value="INCHECK"></button>
     </form>
 </body>
 </html>
