@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once("db.php");
+require_once("../database/db.php");
 
 if (!$_SESSION['Half_verified']) {
     header("Location: home.php");
