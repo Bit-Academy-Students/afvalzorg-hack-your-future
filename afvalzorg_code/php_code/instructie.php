@@ -86,8 +86,19 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 </head>
 
 <body id="body">
+    <script src="../js_code/instructie.js" defer></script>
 
     <div class="navbar">
+        <div class="dropdown">
+            <button class="dropbtn">taal v
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <button id="btnNl">nederlands</button>
+                <button id="btnDe">deutsch</button>
+                <button id="btnEn">english</button>
+            </div>
+        </div>
     </div>
 
     <div class="instructie-container">
@@ -135,16 +146,18 @@ if (isset($_POST['ondertekenen']) && $instructions) {
                 </p>
 
                 <label>
-                    <input type="checkbox" name="accepted" value="1">
-                    Ik ga akkoord met de veiligheidsverklaring.
+                    <p>Ik ga akkoord met de veiligheidsverklaring.</p>
+                    <input id="akkoord" type="checkbox" name="accepted" value="1">
                 </label>
 
                 <br><br>
 
-                <button type="submit" name="ondertekenen">
+                <button onclick="window.location.href='incheck.php'" class="ondertekenen" type="submit" name="ondertekenen ">
                     Ondertekenen
                 </button>
-
+                <button class="sluiten" type="button" id="sluitPopup">
+                    Sluiten
+                </button>
             </form>
 
             <p>
