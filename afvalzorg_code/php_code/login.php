@@ -29,12 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $password = $_POST['password'];
     }
 
-    if (empty($_POST['location'])) {
-        $locationError = "Kies een locatie!";
-    } else {
-        $location = $_POST['location'];
-    }
-
     $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
     $statement->bindParam(':email', $email);
     $statement->execute();
@@ -48,11 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         empty($locationError)
     ) {
         if ($user && password_verify($password, $user['password'])) {
-            $statement = $pdo->prepare("UPDATE users SET location = :location WHERE user_id = :user_id");
-            $statement->bindParam(':location', $location);
-            $statement->bindParam(':user_id', $user['user_id']);
-            $statement->execute();
-
             $_SESSION['loggedin'] = $user['userid'];
             header("location: instructie.php");
             exit();
@@ -86,11 +75,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <span class="error">* <?php echo $emailError; ?></span><br><br>
                 password <input type="password" id="password" name="password" maxlength="50" minlength="8">
                 <span class="error"><?php echo $passwordError;?></span><br><br>
-                Locatie <select name="location" id="location">
-                    <option value="">Kies een locatie</option>
-                    <?php foreach ($locations as $location) { ?>
-                        <option value="<?= $location['location'] ?>"><?= $location['location'] ?></option>
-                    <?php } ?>
                 </select>
                 <span class="error">* <?php echo $locationError; ?></span>
                 <span class="error">* <?php echo $passwordError; ?></span><br><br>

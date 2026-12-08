@@ -14,11 +14,10 @@ $rollcheck_result = $rollcheck_query->fetch();
     if ($rollcheck_result['persoon'] != 'werkgever') {
         ?>
         <H1>U heeft geen toegang tot deze pagina!</H1>
-        <?php
-        ?>
         <a href="home.php">terug naar startpagina</a> 
         <?php
         die();
+
         }
 } else {
     header('location: login.php');

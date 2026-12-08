@@ -2,6 +2,7 @@
 
 session_start();
 require_once("../database/db.php");
+
 if (!isset($_SESSION['location_id'])) {
     ?>
     <a href="admin_overview_page.php">geen locatie opgegeven</a>
@@ -19,14 +20,25 @@ if (!$location_info) {
     die("Locatie niet gevonden!");
 }
 
-if (!isset($_SESSION['loggedInWerkgever'])) {
-    ?>
-    <H1>U heeft geen toegang tot deze pagina!</H1>
-    <a href="home.php">terug naar startpagina</a> 
-    <?php
-    die();
-    }
+if (!isset($_SESSION['loggedin'])) {
+
+}
+$userid = $_SESSION['loggedin'];
+
+$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE userid = :id');
+$rollcheck_query->bindParam('id', $userid);
+$rollcheck_query->execute();
+$rollcheck_result = $rollcheck_query->fetch();
     
+    if ($rollcheck_result['persoon'] != 'werkgever') {
+        ?>
+        <H1>U heeft geen toegang tot deze pagina!</H1>
+        <?php
+        ?>
+        <a href="home.php">terug naar startpagina</a> 
+        <?php
+        die();
+        }
     if (isset($_POST['opslaan'])) {
         if (!empty($_POST['location_name']) || !empty($_POST['safety'])) {
             $name = $_POST['location_name'];
@@ -40,6 +52,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
         }
     }
 ?>
+
 <!DOCTYPE html>
 <html lang="EN">
     <head>

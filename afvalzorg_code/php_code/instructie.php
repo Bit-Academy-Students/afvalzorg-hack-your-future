@@ -5,12 +5,12 @@ session_start();
 
 require_once("../database/db.php");
 
-if (!isset($_SESSION['loggedInWerknemer']) && !isset($_SESSION['loggedInLeverancier']) && !isset($_SESSION['loggedInChauffeur']) && !isset($_SESSION['loggedInWerkgever'])) {
+if (!isset($_SESSION['loggedin'])) {
     header("Location: login.php");
     exit;
 }
 
-$user_id = $_SESSION['loggedInWerknemer'] ?? $_SESSION['loggedInLeverancier'] ?? $_SESSION['loggedInChauffeur'] ?? $_SESSION['loggedInWerkgever'];
+$user_id = $_SESSION['loggedin'];
 
 $getlocation = $pdo->prepare("SELECT location FROM users WHERE user_id = :user_id");
 $getlocation->bindParam(':user_id', $user_id);
