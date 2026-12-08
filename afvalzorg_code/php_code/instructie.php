@@ -67,7 +67,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
         ]);
 
         $melding = "Je hebt de veiligheidsinstructie succesvol ondertekend!";
-        $user = $_SESSION['half_verified'];
+        $_SESSION['half_verified'] = $user['user_id'];
 
     } else {
 
