@@ -141,7 +141,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
                 <br><br>
 
-                <button type="submit" name="ondertekenen">
+                <button onclick="window.location.href='incheck.php'" type="submit" name="ondertekenen">
                     Ondertekenen
                 </button>
 
