@@ -68,6 +68,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
         $melding = "Je hebt de veiligheidsinstructie succesvol ondertekend!";
         $_SESSION['half_verified'] = $user['user_id'];
+        header("Location: incheck.php");
 
     } else {
 
