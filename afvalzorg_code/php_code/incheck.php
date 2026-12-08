@@ -14,8 +14,25 @@ $statement->execute();
 $user = $statement->fetch();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $_SESSION['Verified'] = $user['user_id'];
-    header("Location: home.php");
+    if (isset($_POST['incheck'])) {
+        $checkin = $_POST['incheck'];
+
+        $statement = $pdo->prepare("UPDATE check_logs SET action = :checkin WHERE user_id = :user_id");
+        $statement->bindParam(":checkin", $checkin);
+        $statement->bindParam(":user_id", $user['user_id']);
+
+        $_SESSION['verified'] = $user['user_id'];
+        header("Location: home.php");        
+    } elseif (isset($_POST['outcheck'])) {
+        $checkout = $_POST['outcheck'];
+
+        $statement = $pdo->prepare("UPDATE check_logs SET action = :checkin WHERE user_id = :user_id");
+        $statement->bindParam(":checkout", $checkout);
+        $statement->bindParam(":user_id", $user['user_id']);        
+
+        unset($_SESSION['verified']);
+        header("Location: home.php");
+    }
 }
 
 ?>
@@ -29,7 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <form method="POST">
-        <button type="submit" class="incheck-button" value="INCHECK"></button>
+        <button type="submit" class="incheck-button" name="incheck" value="INCHECK"></button>
+        <button type="submit" class="outcheck-button" name="outcheck" value="CHECK OUT"></button>
     </form>
 </body>
 </html>
