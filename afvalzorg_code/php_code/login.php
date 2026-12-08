@@ -14,7 +14,7 @@ $statement = $pdo->prepare("SELECT * FROM locations");
 $statement->execute();
 $locations = $statement->fetchAll();
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (isset($_POST['login'])) {
     if (empty($_POST['email'])) {
         $emailError = "email kan niet leeg zijn!";
     } elseif (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
@@ -65,26 +65,31 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
 
     <div class="navbar">
-
     </div>
     <div class="container">
         <h1>Login</h1>
         <div>
             <form method="POST">
                 email <input type="email" id="email" name="email">
+                <?php if (!empty($emailError)) {?>
                 <span class="error">* <?php echo $emailError; ?></span><br><br>
+                <?php } ?>
                 password <input type="password" id="password" name="password" maxlength="50" minlength="8">
-                <span class="error"><?php echo $passwordError;?></span><br><br>
-                </select>
-                <span class="error">* <?php echo $locationError; ?></span>
-                <span class="error">* <?php echo $passwordError; ?></span><br><br>
-                <span class="error">* <?php echo $loginError; ?></span><br><br>
-                <input type="submit" value="inloggen">
+                <?php if (!empty($passwordError)) {?>
+                <span class="error"><?= $passwordError;?></span><br><br>
+                <?php } ?>
+
+                <?php if (!empty($loginError)) {?>
+                <span class="error">* <?= $loginError; ?></span><br><br>
+                <?php } ?>
+                <input type="submit" name="login" value="inloggen">
+                <?php if (!empty($registerError)) {?>
                 <span class="error">*<a href="register.php"> <?php echo $registerError; ?></a></span><br><br>
+                <?php } ?>
             </form>
         </div>
         <button onclick="window.location.href='register.php'">Registreren</button>
     </div>
 </body>
-
+<?php var_dump($_SESSION) ?>
 </html>

@@ -17,7 +17,6 @@ $getlocation->bindParam(':user_id', $user_id);
 $getlocation->execute();
 $location = $getlocation->fetchColumn();
 
-
 $locationinstruction = $pdo->prepare("SELECT * FROM locations WHERE location = :location");
 $locationinstruction->bindParam(':location', $location);
 $locationinstruction->execute();
