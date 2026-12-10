@@ -1,8 +1,8 @@
 <?php
 
 session_start();
-
 require_once("../database/db.php");
+var_dump($_POST);
 
 $emailError = "";
 $passwordError = "";
@@ -42,7 +42,7 @@ if (isset($_POST['login'])) {
         empty($locationError)
     ) {
         if ($user && password_verify($password, $user['password'])) {
-            $_SESSION['loggedin'] = $user['userid'];
+            $_SESSION['loggedin'] = $user['user_id'];
             header("location: instructie.php");
             exit();
         } else {

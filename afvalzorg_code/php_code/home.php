@@ -10,10 +10,6 @@ if (!isset($_SESSION['loggedin'])) {
 
 $userid = $_SESSION['loggedin'];
 
-//if (!isset($_SESSION['verified'])){
-//    header("Location:instructie.php");
-//    exit;
-//}
 
 $rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE userid = :id');
 $rollcheck_query->bindParam('id', $userid);

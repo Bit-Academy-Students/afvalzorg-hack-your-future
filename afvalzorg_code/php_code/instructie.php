@@ -12,6 +12,11 @@ if (!isset($_SESSION['loggedin'])) {
 
 $user_id = $_SESSION['loggedin'];
 
+$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE user_id = :id');
+$rollcheck_query->bindParam('id', $userid);
+$rollcheck_query->execute();
+$rollcheck_result = $rollcheck_query->fetch();
+
 $getlocation = $pdo->prepare("SELECT location FROM users WHERE user_id = :user_id");
 $getlocation->bindParam(':user_id', $user_id);
 $getlocation->execute();
@@ -88,6 +93,9 @@ if (isset($_POST['ondertekenen']) && $instructions) {
     <script src="../js_code/instructie.js" defer></script>
 
     <div class="navbar">
+        <?php if ($rollcheck_result == 'werkgever') {?>
+        <a href="admin_overview_page.php">admin pagina</a>
+        <?php } ?>
         <div class="dropdown">
             <button class="dropbtn">taal v
                 <i class="fa fa-caret-down"></i>
