@@ -102,3 +102,11 @@ td {
     border: 1px solid black;
     height: 50px;
 }
+
+img.logo-image {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 100px;
+    height: auto;
+}

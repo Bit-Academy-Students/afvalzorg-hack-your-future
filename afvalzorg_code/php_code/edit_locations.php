@@ -68,6 +68,6 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
             <button type="button" onclick="window.location.href='admin_overview_page.php'">terug</button>
         </form>
     </div>
-        
+        <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
     </body>
     </html>

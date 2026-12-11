@@ -43,11 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Incheck</title>
+    <link rel="stylesheet" href="../css_code/style.css">
 </head>
 <body>
     <form method="POST">
         <button type="submit" class="incheck-button" name="incheck" value="INCHECK"></button>
         <button type="submit" class="outcheck-button" name="outcheck" value="CHECK OUT"></button>
     </form>
+    <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
 </body>
 </html>

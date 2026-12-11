@@ -15,7 +15,7 @@ if ($login_succesful == 'no') {
 }
 
 if (!isset($_SESSION['verified'])){
-    header("Location:instructie.php");
+   header("Location:instructie.php");
     exit;
 }
 

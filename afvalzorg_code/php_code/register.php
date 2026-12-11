@@ -159,6 +159,7 @@ if (isset($_POST['return'])) {
             <input type="submit" name="return" value="return">
         </form>
     </div>
+    <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
 </body>
 
 </html>

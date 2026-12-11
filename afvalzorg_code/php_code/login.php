@@ -118,6 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
         <button onclick="window.location.href='register.php'">Registreren</button>
     </div>
+    <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
 </body>
 
 </html>

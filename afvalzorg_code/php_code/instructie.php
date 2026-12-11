@@ -124,6 +124,8 @@ if (isset($_POST['ondertekenen']) && $instructions) {
         <button id="locatieButton9">Belvédère Maastricht</button>
     </div>
 
+
+        <img src='../images/afvalzorg_logo.png' alt='Afval' class='logo-image'>
     <div id="instructiepopup" class="popup-instructie">
         <div class="popup-box">
 
@@ -158,7 +160,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
                 <br><br>
 
-                <button onclick="window.location.href='incheck.php'" class="ondertekenen" type="submit" name="ondertekenen ">
+                <button onclick="window.location.href='../php_code/home.php'" class="ondertekenen" type="submit" name="ondertekenen ">
                     Ondertekenen
                 </button>
                 <button class="sluiten" type="button" id="sluitPopup">

@@ -139,5 +139,6 @@ if (isset($_POST['delete'])) {
     </table>
     </div>
 </div>
+<img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
 </body>
 </html>
