@@ -2,7 +2,6 @@
 
 session_start();
 require_once("../database/db.php");
-var_dump($_POST);
 
 $emailError = "";
 $passwordError = "";
@@ -91,5 +90,4 @@ if (isset($_POST['login'])) {
         <button onclick="window.location.href='register.php'">Registreren</button>
     </div>
 </body>
-<?php var_dump($_SESSION) ?>
 </html>

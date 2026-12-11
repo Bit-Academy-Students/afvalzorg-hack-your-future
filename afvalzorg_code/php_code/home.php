@@ -8,11 +8,11 @@ if (!isset($_SESSION['loggedin'])) {
     die();
 }
 
-$userid = $_SESSION['loggedin'];
+$user_id = $_SESSION['loggedin'];
 
 
-$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE userid = :id');
-$rollcheck_query->bindParam('id', $userid);
+$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE user_id = :id');
+$rollcheck_query->bindParam('id', $user_id);
 $rollcheck_query->execute();
 $rollcheck_result = $rollcheck_query->fetch();
 ?>

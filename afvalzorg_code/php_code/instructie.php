@@ -13,9 +13,11 @@ if (!isset($_SESSION['loggedin'])) {
 $user_id = $_SESSION['loggedin'];
 
 $rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE user_id = :id');
-$rollcheck_query->bindParam('id', $userid);
+
+$rollcheck_query->bindParam(':id', $user_id);
 $rollcheck_query->execute();
-$rollcheck_result = $rollcheck_query->fetch();
+
+$rollcheck_result = $rollcheck_query->fetchColumn();
 
 $getlocation = $pdo->prepare("SELECT location FROM users WHERE user_id = :user_id");
 $getlocation->bindParam(':user_id', $user_id);
@@ -26,6 +28,9 @@ $locationinstruction = $pdo->prepare("SELECT * FROM locations WHERE location = :
 $locationinstruction->bindParam(':location', $location);
 $locationinstruction->execute();
 $instructions = $locationinstruction->fetch();
+
+$location_full = $pdo->query("SELECT * FROM locations");
+$location_info = $location_full->fetchAll();
 
 $melding = "";
 
@@ -90,8 +95,6 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 </head>
 
 <body id="body">
-    <script src="../js_code/instructie.js" defer></script>
-
     <div class="navbar">
         <?php if ($rollcheck_result == 'werkgever') {?>
         <a href="admin_overview_page.php">admin pagina</a>
@@ -113,21 +116,14 @@ if (isset($_POST['ondertekenen']) && $instructions) {
         <p>Druk op de locatie waar u bent en bekijk de veiligheidsinstructies.</p>
     </div>
 
-    <div class="locatie-buttons">
-        <button id="locatieButton1">Wieringermeer</button>
-        <button id="locatieButton2">Nauerna</button>
-        <button id="locatieButton3">Het Groene Schip</button>
-        <button id="locatieButton4">De Liede</button>
-        <button id="locatieButton5">Zeeasterweg</button>
-        <button id="locatieButton6">Geldermalsen</button>
-        <button id="locatieButton7">Neer</button>
-        <button id="locatieButton8">Brunssum</button>
-        <button id="locatieButton9">Belvédère Maastricht</button>
+    <div class="locatie_buttons">
+        <?php foreach ($location_info as $a) {?>
+            <button class="locatieButton" data-locationid=<?= $a['locationid'] ?>><?= $a['location'] ?></button>
+        <?php } ?>
     </div>
 
     <div id="instructiepopup" class="popup-instructie">
         <div class="popup-box">
-
             <h2>Veiligheidsinstructie</h2>
 
             <p>

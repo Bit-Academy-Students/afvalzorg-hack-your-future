@@ -6,7 +6,7 @@ require_once("../database/db.php");
 if (isset($_SESSION['loggedin']) && !empty($_SESSION['loggedin'])) {
 $userid = $_SESSION['loggedin'];
 
-$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE userid = :id');
+$rollcheck_query = $pdo->prepare('SELECT persoon FROM users WHERE user_id = :id');
 $rollcheck_query->bindParam('id', $userid);
 $rollcheck_query->execute();
 $rollcheck_result = $rollcheck_query->fetch();
@@ -111,12 +111,12 @@ if (isset($_POST['delete'])) {
             <?php
                 foreach ($locations as $a) {?>
                     <tr>
-                        <td><?= $a['location_id'] ?></td>
+                        <td><?= $a['locationid'] ?></td>
                         <td><?= $a['location'] ?> </td>
                         <td><?= $a['safety_instructions']?></td>
                         <td>
                         <form method="post">
-                        <input type="hidden" name="location_id" value="<?= $a['location_id'] ?>">
+                        <input type="hidden" name="location_id" value="<?= $a['locationid'] ?>">
                         <input type="submit" name="aanpassen" value="aanpassen">
                         <input type = submit name="delete" value="delete"></td>
                         

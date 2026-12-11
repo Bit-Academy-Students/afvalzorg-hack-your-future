@@ -27,7 +27,7 @@ button {
   height: 60px;
 }
 
-.locatie-buttons {
+.locatie_buttons {
   display: flex;
   justify-content: center;
   gap: 10px;
