@@ -31,7 +31,7 @@ if (isset($_POST['aanpassen'])) {
 }
 
 if (isset($_POST['delete'])) {
-    $location_delete = $pdo->prepare('DELETE FROM `locations` where location_id = :id');
+    $location_delete = $pdo->prepare('DELETE FROM `locations` where locationid = :id');
     $location_delete->bindParam('id', $_POST['location_id']);
     $location_delete->execute();
     header("location: admin_overview_page.php");
@@ -102,14 +102,15 @@ if (isset($_POST['delete'])) {
             <?php
                 foreach ($locations as $a) {?>
                     <tr>
-                        <td><?= $a['location_id'] ?></td>
+                        <td><?= $a['locationid'] ?></td>
                         <td><?= $a['location'] ?> </td>
                         <td><?= $a['safety_instructions']?></td>
                         <td>
                         <form method="post">
-                        <input type="hidden" name="location_id" value="<?= $a['location_id'] ?>">
+                        <input type="hidden" name="location_id" value="<?= $a['locationid'] ?>">
                         <input type="submit" name="aanpassen" value="aanpassen">
-                        <input type = submit name="delete" value="delete"></td>
+                        <input type = submit name="delete" value="delete">
+                        </td>
                         
                         </form>
             <?php } ?>
