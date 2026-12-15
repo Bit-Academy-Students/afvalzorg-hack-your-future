@@ -110,3 +110,38 @@ img.logo-image {
     width: 100px;
     height: auto;
 }
+
+.check-form {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.incheck-button,
+.outcheck-button {
+    width: 250px;
+    height: 150px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.incheck-button {
+    background-color: #4CAF50;
+}
+
+.outcheck-button {
+    background-color: #f44336;
+}
+
+.incheck-button:hover {
+    background-color: #2e7d32;
+}
+
+.outcheck-button:hover {
+    background-color: #c62828;
+}
