@@ -37,6 +37,17 @@ if (isset($_POST['delete'])) {
     header("location: admin_overview_page.php");
 }
 
+if (isset($_POST['change_user_account'])) {
+    $_SESSION['user_id'] = $_POST['user_id'];
+    header("location: edit_user.php");
+    exit();
+}
+
+if (isset($_POST['delete_account'])) {
+    $_SESSION['user_id'] = $_POST['user_id'];
+    header("location: confirm.php");
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -80,25 +91,32 @@ if (isset($_POST['delete'])) {
             <th>locatie</th>
         </tr>
         <?php foreach ($account_info as $A) {?>
-            <tr>
-                <td><?= $A['user_id'] ?></td>
-                <td><?= $A['voornaam'] ?></td>
-                <td><?= $A['achternaam'] ?></td>
-                <td><?= $A['persoon'] ?></td>
-                <td><?= $A['location'] ?></td>
+        <tr>
+            <td><?= $A['user_id'] ?></td>
+            <td><?= $A['voornaam'] ?></td>
+            <td><?= $A['achternaam'] ?></td>
+            <td><?= $A['persoon'] ?></td>
+            <td><?= $A['location'] ?></td>
+            <td>
+                <form method="post">
+                    <input type="hidden" name="user_id" value="<?= $A['user_id'] ?>">
+                    <input type="submit" name="change_user_account" value="aanpassen">
+                    <input type = submit name="delete_account" value="delete">
+                </td>
             </tr>
-        <?php } ?>
-    </table>
+            <?php } ?>
+        </table>
     </div>
     <div class="column">
-    <table>
-        <h1>locaties</h1>
-        <tr>
-            <th>locatie id</th>
-            <th>locatie naam</th>
-            <th>veiligheids instructie</th>
-            <th>acties</th>
-        </tr>
+        <table>
+            <h1>locaties</h1>
+            <button onclick="window.location.href='location_add.php'"> locatie toevoegen</button>
+            <tr>
+                <th>locatie id</th>
+                <th>locatie naam</th>
+                <th>veiligheids instructie</th>
+                <th>acties</th>
+            </tr>
             <?php
                 foreach ($locations as $a) {?>
                     <tr>
@@ -115,7 +133,6 @@ if (isset($_POST['delete'])) {
                         </form>
             <?php } ?>
     </table>
-    <button onclick="window.location.href='location_add.php'"> locatie toevoegen</button>
     </div>
     <div class="column">
     <table>
