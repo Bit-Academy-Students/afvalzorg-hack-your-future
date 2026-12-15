@@ -10,8 +10,8 @@ fulllocations.forEach((button) => {
     sluitPopup.addEventListener("click", () => {
     document.getElementById("instructiepopup").style.display = "none";
 });
-//translate
 
+//translate
 
 const btnNl = document.getElementById("btnNl");
 const btnEn = document.getElementById("btnEn");
