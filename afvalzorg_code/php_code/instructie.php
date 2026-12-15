@@ -131,9 +131,16 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 </head>
 
 <body id="body">
+<<<<<<< HEAD
 
     <div class="navbar">
 
+=======
+    <div class="navbar">
+    <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
+        <a href="admin_overview_page.php">admin pagina</a>
+    <?php } ?>
+>>>>>>> 5b550b81a07f43edd46d8bb7881066317e935014
         <div class="dropdown">
 
             <button class="dropbtn">taal v</button>
@@ -212,6 +219,7 @@ if (isset($_POST['ondertekenen']) && $instructions) {
                     het veiligheidsfilmpje heb bekeken en de veiligheidsregels begrijp.
                 </p>
 
+<<<<<<< HEAD
                 <label>
                     <p>Ik ga akkoord met de veiligheidsverklaring.</p>
 
@@ -227,6 +235,13 @@ if (isset($_POST['ondertekenen']) && $instructions) {
                 <br><br>
 
                 <button class="ondertekenen" type="submit" name="ondertekenen">
+=======
+                <label for="akkoord"> Ik ga akkoord met de veiligheidsverklaring.</label><br>
+                <input id="akkoord" type="checkbox" name="accepted" value="1" required>
+
+                <br><br>
+                <button onclick="window.location.href='../php_code/home.php'" class="ondertekenen" type="submit" name="ondertekenen">
+>>>>>>> 5b550b81a07f43edd46d8bb7881066317e935014
                     Ondertekenen
                 </button>
 

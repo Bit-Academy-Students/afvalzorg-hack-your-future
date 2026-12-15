@@ -10,7 +10,7 @@ if (!isset($_SESSION['location_id'])) {
 }
 $lo_id = $_SESSION['location_id'];
     
-$location_info = $pdo->prepare('SELECT * FROM locations WHERE location_id = :lo_id');
+$location_info = $pdo->prepare('SELECT * FROM locations WHERE locationid = :lo_id');
 $location_info->bindParam('lo_id', $lo_id);
 $location_info->execute();
 $location_info = $location_info->fetch();
@@ -31,7 +31,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
         if (!empty($_POST['location_name']) || !empty($_POST['safety'])) {
             $name = $_POST['location_name'];
             $safety_instructions = $_POST['safety'];
-            $update_locations = $pdo->prepare("UPDATE locations SET location = :location, safety_instructions = :safety_instruction WHERE location_id = :lo_id");
+            $update_locations = $pdo->prepare("UPDATE locations SET location = :location, safety_instructions = :safety_instruction WHERE locationid = :lo_id");
             $update_locations->bindParam('location', $name);
             $update_locations->bindParam('safety_instruction', $safety_instructions);
             $update_locations->bindParam('lo_id', $lo_id);
