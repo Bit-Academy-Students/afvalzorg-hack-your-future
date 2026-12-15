@@ -131,16 +131,10 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 </head>
 
 <body id="body">
-<<<<<<< HEAD
-
-    <div class="navbar">
-
-=======
     <div class="navbar">
     <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
         <a href="admin_overview_page.php">admin pagina</a>
     <?php } ?>
->>>>>>> 5b550b81a07f43edd46d8bb7881066317e935014
         <div class="dropdown">
 
             <button class="dropbtn">taal v</button>

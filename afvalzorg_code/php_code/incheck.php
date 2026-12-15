@@ -4,7 +4,6 @@ session_start();
 
 require_once("../database/db.php");
 
-// Ошибки базы данных должны выбрасывать исключения, а не пропадать молча
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 if (!isset($_SESSION['half_verified'])) {
