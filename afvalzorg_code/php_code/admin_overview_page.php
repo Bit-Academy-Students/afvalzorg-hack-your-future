@@ -83,6 +83,7 @@ if (isset($_POST['delete_account'])) {
     <div class="column">
     <table>
         <h1>accounts en locaties</h1>
+        <button onclick="window.location.href='account_toevoegen_admin.php'"> account toevoegen</button>
         <tr>
             <th>user id</th>
             <th>voornaam</th>

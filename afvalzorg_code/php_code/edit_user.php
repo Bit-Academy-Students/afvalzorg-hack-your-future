@@ -73,9 +73,14 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
             <label for="email">Email:</label><br>
             <input type="text" name="email" id="email" value="<?= $user_info['E_MAIL'] ?>" required><br>
 
-            <label for="roll">Roll:</label><br>
-            <input type="text" name="roll" id="roll" value="<?= $user_info['persoon'] ?>" required><br>
-
+            <label for="roll">Rol:</label><br>
+            <select name="roll" id="roll">
+                <option value="<?= $user_info['persoon'] ?>">huidig: <?= $user_info['persoon'] ?></option>
+                <option value="werknemer">Werknemer</option>
+                <option value="leverancier">leverancier</option>
+                <option value="chauffeur">chauffeur</option>
+                <option value="werkgever">werkgever</option>
+            </select><br><br>
             <label for="phone_number">telefoonnummer:</label><br>
             <input type="text" name="phone_number" id="phone_number" value="<?= $user_info['telefoonnummer'] ?>" required><br>
             
