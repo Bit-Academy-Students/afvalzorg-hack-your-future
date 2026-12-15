@@ -35,7 +35,7 @@ if (!isset($_SESSION['verified'])){
 <body id="body">
     <div class="navbar">
         <a id="navbarbegin">home</a>
-        <a href="??">locatie</a>
+        <a href="instructie.php">locatie</a>
         <a href="Logout.php">Uitloggen</a>
         <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
         <a href="admin_overview_page.php">admin pagina</a>
