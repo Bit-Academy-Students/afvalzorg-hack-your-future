@@ -112,7 +112,7 @@ if (isset($_POST['register'])) {
 }
 
 if (isset($_POST['return'])) {
-    header('location: admin_overview.php');
+    header('location: admin_overview_page.php');
     exit();
 }
 
