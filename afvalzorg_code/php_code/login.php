@@ -24,17 +24,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $password = $_POST['password'];
     }
 
-    $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
-    $statement->bindParam(':email', $email);
-    $statement->execute();
-    $user = $statement->fetch();
-
     if (
         empty($emailError) &&
         empty($passwordError) &&
         empty($loginError) &&
         empty($registerError) 
     ) {
+        $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
+        $statement->execute([':email' => $email]);
+        $user = $statement->fetch();
+
         if ($user && password_verify($password, $user['password'])) {
             if ($user['persoon'] == "werknemer") {
                 $_SESSION['loggedInWerknemer'] = $user['user_id'];

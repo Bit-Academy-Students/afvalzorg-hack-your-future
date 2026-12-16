@@ -1,6 +1,8 @@
 DROP DATABASE IF EXISTS afvalzorg;
 
-CREATE DATABASE afvalzorg;
+CREATE DATABASE afvalzorg
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 
 USE afvalzorg;
 
@@ -18,7 +20,8 @@ CREATE TABLE users (
 CREATE TABLE `locations` (
     locationid MEDIUMINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     location varchar(255) NOT NULL,
-    safety_instructions TEXT
+    safety_instructions TEXT,
+    image_url VARCHAR(2048) NULL
 );
 
 
@@ -39,3 +42,13 @@ CREATE TABLE user_instruction_signatures (
     signed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     accepted BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+INSERT INTO `locations` (`location`, `safety_instructions`) VALUES
+('Wieringermeer', 'dit is Wieringermeer. '),
+('Nauerna', 'dit is Nauerna. '),
+('Het Groene Schip', 'dit is Het Groene Schip. '),
+('De Liede', 'dit is De Liede. '),
+('Zeeasterweg', 'dit is Zeeasterweg. '),
+('Geldermalsen', 'dit is Geldermalsen. '),
+('Brunssum', 'dit is Brunssum. '),
+('Belvédère Maastricht', 'dit is Belvédère Maastricht. ');

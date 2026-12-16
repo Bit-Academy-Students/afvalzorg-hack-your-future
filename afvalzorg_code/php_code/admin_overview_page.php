@@ -2,6 +2,7 @@
 
 session_start();
 require_once("../database/db.php");
+require_once("location_image_helper.php");
 
 if (!isset($_SESSION['loggedInWerkgever'])) {
     ?>
@@ -15,14 +16,9 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
 
 $userid = $_SESSION['loggedInWerkgever'];
 
-$account_info = $pdo->query('SELECT * FROM users');
-$account_info->execute();
-
-$locations = $pdo->query('SELECT * FROM locations');
-$locations->execute();
-
-$inchecklist = $pdo->query('SELECT * FROM check_logs');
-$inchecklist->execute();
+$account_info = $pdo->query('SELECT * FROM users ORDER BY user_id')->fetchAll();
+$locations = $pdo->query('SELECT * FROM locations ORDER BY location')->fetchAll();
+$inchecklist = $pdo->query('SELECT * FROM check_logs ORDER BY created_at DESC')->fetchAll();
 
 if (isset($_POST['aanpassen'])) {
     $_SESSION['location_id'] = $_POST['location_id'];
@@ -31,9 +27,15 @@ if (isset($_POST['aanpassen'])) {
 }
 
 if (isset($_POST['delete'])) {
+    $location_image = $pdo->prepare('SELECT image_url FROM locations WHERE locationid = :id');
+    $location_image->bindParam('id', $_POST['location_id']);
+    $location_image->execute();
+    $image_url = $location_image->fetchColumn();
+
     $location_delete = $pdo->prepare('DELETE FROM `locations` where locationid = :id');
     $location_delete->bindParam('id', $_POST['location_id']);
     $location_delete->execute();
+    deleteLocationImage($image_url);
     header("location: admin_overview_page.php");
 }
 
@@ -54,111 +56,116 @@ if (isset($_POST['delete_account'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Admin dashboard</title>
     <script src="../js_code/script.js" defer></script>
-    <link rel="stylesheet" href="../css_code/style.css">
     <link rel="stylesheet" href="../css_code/admin.css">
 </head>
 <body>
     <div class="navbar">
-        <a href="home.php" id="navbarbegin">home</a>
-        <a href="Logout.php">Uitloggen</a>
-        <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
-        <a href="admin_overview_page.php">admin page</a>
-        <a href="instructie.php">instructie pagina</a>
-        <?php } ?>
-        <div class="dropdown">
-            <button class="dropbtn">taal v
-                <i class="fa fa-caret-down"></i>
-            </button>
-            <div class="dropdown-content">
-                <button id="btnNl">nederlands</button>
-                <button id="btnDe">deutsch</button>
-                <button id="btnEn">english</button>
-            </div>
-        </div>
+        <a class="brand" href="home.php">Afvalzorg <span>Admin</span></a>
+        <nav>
+            <a class="active" href="admin_overview_page.php">Dashboard</a>
+            <a href="instructie.php">Locaties</a>
+            <a href="Logout.php">Uitloggen</a>
+        </nav>
     </div>
 
-</div>
-<div class="row">
-    <div class="column">
-    <table>
-        <h1>accounts en locaties</h1>
-        <button onclick="window.location.href='account_toevoegen_admin.php'"> account toevoegen</button>
-        <tr>
-            <th>user id</th>
-            <th>voornaam</th>
-            <th>achternaam</th>
-            <th>rol</th>
-            <th>locatie</th>
-        </tr>
-        <?php foreach ($account_info as $A) {?>
-        <tr>
-            <td><?= $A['user_id'] ?></td>
-            <td><?= $A['voornaam'] ?></td>
-            <td><?= $A['achternaam'] ?></td>
-            <td><?= $A['persoon'] ?></td>
-            <td><?= $A['location'] ?></td>
-            <td>
-                <form method="post">
-                    <input type="hidden" name="user_id" value="<?= $A['user_id'] ?>">
-                    <input type="submit" name="change_user_account" value="aanpassen">
-                    <input type = submit name="delete_account" value="delete">
-                </td>
-            </tr>
-            <?php } ?>
-        </table>
-    </div>
-    <div class="column">
-        <table>
-            <h1>locaties</h1>
-            <button onclick="window.location.href='location_add.php'"> locatie toevoegen</button>
-            <tr>
-                <th>locatie id</th>
-                <th>locatie naam</th>
-                <th>veiligheids instructie</th>
-                <th>acties</th>
-            </tr>
-            <?php
-                foreach ($locations as $a) {?>
-                    <tr>
-                        <td><?= $a['locationid'] ?></td>
-                        <td><?= $a['location'] ?> </td>
-                        <td><?= $a['safety_instructions']?></td>
-                        <td>
-                        <form method="post">
-                        <input type="hidden" name="location_id" value="<?= $a['locationid'] ?>">
-                        <input type="submit" name="aanpassen" value="aanpassen">
-                        <input type = submit name="delete" value="delete">
-                        </td>
-                        
-                        </form>
-            <?php } ?>
-    </table>
-    </div>
-    <div class="column">
-    <table>
-        <h1>timestamps</h1>
-        <tr>
-            <th>id</th>
-            <th>gebruiker id</th>
-            <th>checkin/checkout</th>
-            <th>tijdstip</th>
-            <th>locatie</th>
-        </tr>
-        <?php
-            foreach ($inchecklist as $a) {?>
-                <tr>
-                    <td><?= $a['id'] ?></td>
-                    <td><?= $a['user_id'] ?></td>
-                    <td><?= $a['action'] ?></td>
-                    <td><?= $a['created_at'] ?></td>
-                    <td><?= $a['location'] ?></td>
-                </tr>
-            <?php } ?>
-    </table>
-    </div>
-</div>
-<img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <div>
+                <span class="eyebrow">Beheeromgeving</span>
+                <h1>Welkom terug</h1>
+                <p>Beheer gebruikers, locaties en aanwezigheid vanaf één overzicht.</p>
+            </div>
+            <a class="primary-button" href="location_add.php">+ Locatie toevoegen</a>
+        </header>
+
+        <section class="stats" aria-label="Statistieken">
+            <article><span>Gebruikers</span><strong><?= count($account_info) ?></strong></article>
+            <article><span>Locaties</span><strong><?= count($locations) ?></strong></article>
+            <article><span>Activiteiten</span><strong><?= count($inchecklist) ?></strong></article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div><span class="eyebrow">Team</span><h2>Gebruikers</h2></div>
+                <a class="secondary-button" href="account_toevoegen_admin.php">Gebruiker toevoegen</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Gebruiker</th><th>Rol</th><th>Locatie</th><th>Acties</th></tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($account_info as $account) { ?>
+                            <tr>
+                                <td>
+                                    <strong><?= htmlspecialchars($account['voornaam'] . ' ' . $account['achternaam']) ?></strong>
+                                    <small>#<?= $account['user_id'] ?></small>
+                                </td>
+                                <td><span class="role"><?= htmlspecialchars($account['persoon']) ?></span></td>
+                                <td><?= htmlspecialchars($account['location']) ?></td>
+                                <td>
+                                    <form method="post" class="actions">
+                                        <input type="hidden" name="user_id" value="<?= $account['user_id'] ?>">
+                                        <button class="edit-button" type="submit" name="change_user_account">Aanpassen</button>
+                                        <button class="delete-button" type="submit" name="delete_account">Verwijderen</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div><span class="eyebrow">Sites</span><h2>Locaties</h2></div>
+            </div>
+            <div class="location-cards">
+                <?php foreach ($locations as $location) { ?>
+                    <article class="location-card">
+                        <?php if (!empty($location['image_url'])) { ?>
+                            <img src="<?= htmlspecialchars($location['image_url']) ?>" alt="Ingang van <?= htmlspecialchars($location['location']) ?>">
+                        <?php } else { ?>
+                            <div class="image-placeholder">Geen foto</div>
+                        <?php } ?>
+                        <div class="location-card-body">
+                            <span class="location-id">Locatie #<?= $location['locationid'] ?></span>
+                            <h3><?= htmlspecialchars($location['location']) ?></h3>
+                            <p><?= htmlspecialchars($location['safety_instructions']) ?></p>
+                            <form method="post" class="actions">
+                                <input type="hidden" name="location_id" value="<?= $location['locationid'] ?>">
+                                <button class="edit-button" type="submit" name="aanpassen">Aanpassen</button>
+                                <button class="delete-button" type="submit" name="delete">Verwijderen</button>
+                            </form>
+                        </div>
+                    </article>
+                <?php } ?>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div><span class="eyebrow">Logboek</span><h2>Recente activiteiten</h2></div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Gebruiker</th><th>Actie</th><th>Locatie</th><th>Tijdstip</th></tr></thead>
+                    <tbody>
+                        <?php foreach ($inchecklist as $entry) { ?>
+                            <tr>
+                                <td>#<?= $entry['user_id'] ?></td>
+                                <td><span class="activity <?= $entry['action'] ?>"><?= htmlspecialchars($entry['action']) ?></span></td>
+                                <td><?= htmlspecialchars($entry['location']) ?></td>
+                                <td><?= htmlspecialchars($entry['created_at']) ?></td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

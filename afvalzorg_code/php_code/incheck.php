@@ -181,27 +181,44 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Incheck</title>
+    <title>In- en uitchecken - Afvalzorg</title>
 
     <link rel="stylesheet" href="../css_code/style.css">
 
 </head>
 
 <body>
+    <main class="page-shell check-shell">
+        <section class="check-header">
+            <span class="eyebrow">Locatiebevestiging</span>
+            <h1>In- of uitchecken</h1>
+            <p>Bevestig je aanwezigheid voor <strong><?= htmlspecialchars($location) ?></strong>.</p>
+        </section>
 
-    <form method="POST" class="check-form">
+        <section class="check-card">
+            <div class="location-summary">
+                <span class="card-label">Geselecteerde locatie</span>
+                <h2><?= htmlspecialchars($location) ?></h2>
+                <p>Controleer de locatie voordat je je aanwezigheid bevestigt.</p>
+            </div>
 
-        <button type="submit" class="incheck-button" name="incheck">
-            Inchecken
-        </button>
+            <form method="POST" class="check-form">
+                <button type="submit" class="check-button incheck-button" name="incheck">
+                    <span class="button-icon" aria-hidden="true">✓</span>
+                    <span><strong>Inchecken</strong><small>Ik ben op deze locatie</small></span>
+                </button>
 
-        <button type="submit" class="outcheck-button" name="outcheck">
-            Uitchecken
-        </button>
+                <button type="submit" class="check-button outcheck-button" name="outcheck">
+                    <span class="button-icon" aria-hidden="true">→</span>
+                    <span><strong>Uitchecken</strong><small>Ik verlaat deze locatie</small></span>
+                </button>
+            </form>
 
-    </form>
-
-    <h2><?php echo htmlspecialchars($melding); ?></h2>
+            <?php if ($melding !== '') { ?>
+                <p class="check-message" role="alert"><?= htmlspecialchars($melding) ?></p>
+            <?php } ?>
+        </section>
+    </main>
 
     <img
         class="logo-image"

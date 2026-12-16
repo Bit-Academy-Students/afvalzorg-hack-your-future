@@ -26,7 +26,7 @@ if (isset($_POST['select_location'])) {
     $selectedLocation = $_POST['select_location'];
 
     $checkLocation = $pdo->prepare("
-        SELECT location
+        SELECT *
         FROM locations
         WHERE location = :location
     ");
@@ -35,11 +35,13 @@ if (isset($_POST['select_location'])) {
         ':location' => $selectedLocation
     ]);
 
-    if ($checkLocation->fetchColumn()) {
+    $location = $checkLocation->fetch();
+
+    if ($location) {
 
         $_SESSION['selected_location'] = $selectedLocation;
 
-        header("Location: instructie.php");
+        header("Location: instructie.php?location=" . rawurlencode($selectedLocation));
         exit;
 
     } else {
@@ -47,7 +49,11 @@ if (isset($_POST['select_location'])) {
     }
 }
 
-$selectedLocation = $_SESSION['selected_location'] ?? null;
+$selectedLocation = $_GET['location'] ?? null;
+
+if (!$selectedLocation) {
+    unset($_SESSION['selected_location'], $_SESSION['half_verified']);
+}
 
 $instructions = false;
 
@@ -64,7 +70,18 @@ if ($selectedLocation) {
     ]);
 
     $instructions = $locationinstruction->fetch();
+
+    if (!$instructions) {
+        unset($_SESSION['selected_location']);
+        $selectedLocation = null;
+    }
 }
+
+$locations = $pdo->query("
+    SELECT locationid, location, image_url
+    FROM locations
+    ORDER BY location
+");
 
 if (isset($_POST['ondertekenen']) && $instructions) {
 
@@ -149,35 +166,31 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
     </div>
 
-    <div class="instructie-container">
+    <main class="page-shell">
+        <section class="hero">
+            <span class="eyebrow">Veilig werken begint hier</span>
+            <h1>Kies jouw locatie</h1>
+            <p>Bekijk de ingang, lees de veiligheidsinstructie en ga daarna akkoord.</p>
+        </section>
 
-        <h1>Veiligheidsinstructie</h1>
-
-        <p>Druk op de locatie waar u bent en bekijk de veiligheidsinstructies.</p>
-
-    </div>
-
-    <form method="POST" class="locatie-buttons">
-
-        <button type="submit" id="locatieButton1" name="select_location" value="Wieringermeer">Wieringermeer</button>
-
-        <button type="submit" id="locatieButton2" name="select_location" value="Nauerna">Nauerna</button>
-
-        <button type="submit" id="locatieButton3" name="select_location" value="Het Groene Schip">Het Groene Schip</button>
-
-        <button type="submit" id="locatieButton4" name="select_location" value="De Liede">De Liede</button>
-
-        <button type="submit" id="locatieButton5" name="select_location" value="Zeeasterweg">Zeeasterweg</button>
-
-        <button type="submit" id="locatieButton6" name="select_location" value="Geldermalsen">Geldermalsen</button>
-
-        <button type="submit" id="locatieButton7" name="select_location" value="Neer">Neer</button>
-
-        <button type="submit" id="locatieButton8" name="select_location" value="Brunssum">Brunssum</button>
-
-        <button type="submit" id="locatieButton9" name="select_location" value="Belvédère Maastricht">Belvédère Maastricht</button>
-
-    </form>
+        <form method="POST" class="location-grid">
+            <?php foreach ($locations as $location) { ?>
+                <button type="submit" name="select_location" value="<?= htmlspecialchars($location['location']) ?>" class="location-card">
+                    <span class="location-card-image">
+                        <?php if (!empty($location['image_url'])) { ?>
+                            <img src="<?= htmlspecialchars($location['image_url']) ?>" alt="Ingang van <?= htmlspecialchars($location['location']) ?>">
+                        <?php } else { ?>
+                            <span class="image-placeholder">Foto volgt</span>
+                        <?php } ?>
+                    </span>
+                    <span class="location-card-content">
+                        <span class="location-name"><?= htmlspecialchars($location['location']) ?></span>
+                        <span class="location-action">Bekijk instructie <span aria-hidden="true">→</span></span>
+                    </span>
+                </button>
+            <?php } ?>
+        </form>
+    </main>
 
     <img src="../images/afvalzorg_logo.png" alt="Afval" class="logo-image">
 
@@ -187,49 +200,62 @@ if (isset($_POST['ondertekenen']) && $instructions) {
         style="<?php echo ($selectedLocation && $instructions) ? 'display: flex;' : 'display: none;'; ?>"
     >
 
-        <div class="popup-box">
+        <section class="popup-box">
+            <button class="popup-close" type="button" id="sluitPopup" aria-label="Sluiten">×</button>
 
-            <h2>Veiligheidsinstructie</h2>
+            <div class="popup-heading">
+                <span class="eyebrow">Jouw locatie</span>
+                <h2><?= htmlspecialchars($instructions['location']) ?></h2>
+            </div>
 
-            <p>
-                <?php echo htmlspecialchars(
-                    $instructions['safety_instructions'] ?? 'Geen instructies gevonden voor deze locatie.'
-                ); ?>
-            </p>
+            <?php if (!empty($instructions['image_url'])) { ?>
+                <img
+                    class="location-image"
+                    src="<?= htmlspecialchars($instructions['image_url']) ?>"
+                    alt="Ingang van <?= htmlspecialchars($instructions['location']) ?>"
+                >
+            <?php } else { ?>
+                <div class="location-image-placeholder">
+                    <span>Geen ingangsfoto toegevoegd</span>
+                </div>
+            <?php } ?>
 
-            <h2>Veiligheidsfilmpje</h2>
+            <div class="instruction-content">
+                <section>
+                    <span class="section-label">Veiligheidsinstructie</span>
+                    <p>
+                        <?php echo htmlspecialchars(
+                            $instructions['safety_instructions'] ?? 'Geen instructies gevonden voor deze locatie.'
+                        ); ?>
+                    </p>
+                </section>
 
-            <video id="safetyVideo" width="400" controls>
-                <source src="mov_bbb.mp4" type="video/mp4">
-                Je browser ondersteunt deze video niet.
-            </video>
+                <section>
+                    <span class="section-label">Veiligheidsfilmpje</span>
+                    <video id="safetyVideo" controls>
+                        <source src="mov_bbb.mp4" type="video/mp4">
+                        Je browser ondersteunt deze video niet.
+                    </video>
+                </section>
 
-            <form method="POST">
+                <form method="POST" class="signature-form">
+                    <span class="section-label">Digitale ondertekening</span>
+                    <p>Ik verklaar dat ik de veiligheidsinstructie heb gelezen, het veiligheidsfilmpje heb bekeken en de regels begrijp.</p>
+                    <label class="checkbox-label" for="akkoord">
+                        <input id="akkoord" type="checkbox" name="accepted" value="1" required>
+                        <span>Ik ga akkoord met de veiligheidsverklaring.</span>
+                    </label>
+                    <div class="popup-actions">
+                        <button class="ondertekenen" type="submit" name="ondertekenen">Ondertekenen</button>
+                        <button class="sluiten" type="button" id="sluitPopupSecondary">Sluiten</button>
+                    </div>
+                </form>
 
-                <h2>Digitale ondertekening</h2>
-
-                <p>
-                    Ik verklaar dat ik de veiligheidsinstructie heb gelezen,
-                    het veiligheidsfilmpje heb bekeken en de veiligheidsregels begrijp.
-                </p>
-
-                <label for="akkoord"> Ik ga akkoord met de veiligheidsverklaring.</label><br>
-                <input id="akkoord" type="checkbox" name="accepted" value="1" required>
-
-                <br><br>
-                <button onclick="window.location.href='../php_code/home.php'" class="ondertekenen" type="submit" name="ondertekenen">
-                    Ondertekenen
-                </button>
-
-                <button class="sluiten" type="button" id="sluitPopup">
-                    Sluiten
-                </button>
-
-            </form>
-
-            <p><?php echo htmlspecialchars($melding); ?></p>
-
-        </div>
+                <?php if ($melding !== '') { ?>
+                    <p class="message"><?= htmlspecialchars($melding) ?></p>
+                <?php } ?>
+            </div>
+        </section>
 
     </div>
 
