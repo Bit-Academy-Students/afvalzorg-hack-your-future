@@ -47,7 +47,7 @@ $is_checked_in = $current_location !== 'Niet op locatie';
             <?php if (isset($_SESSION['loggedInWerkgever'])) { ?>
                 <a href="admin_overview_page.php">Admin</a>
             <?php } ?>
-            <a href="Logout.php">Uitloggen</a>
+            <a href="logout.php">Uitloggen</a>
         </nav>
         <div class="dropdown">
             <button class="dropbtn" type="button">Taal</button>

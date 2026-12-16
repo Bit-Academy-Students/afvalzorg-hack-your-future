@@ -66,7 +66,7 @@ if (isset($_POST['delete_account'])) {
         <nav>
             <a class="active" href="admin_overview_page.php">Dashboard</a>
             <a href="instructie.php">Locaties</a>
-            <a href="Logout.php">Uitloggen</a>
+            <a href="logout.php">Uitloggen</a>
         </nav>
     </div>
 

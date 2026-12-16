@@ -156,10 +156,10 @@ if (isset($_POST['return'])) {
             werkgever <input type="radio" id="werkgever" name="persoon" value="werkgever"><br>
             <span class="error">* <?php echo $persoonError; ?></span><br><br>
             
-            Wachtwoord <input type="password" id="password" name="password" maxlength="50" minlength="8" placeholder="max: 8 tekens">
+            Wachtwoord <input type="password" id="password" name="password" maxlength="50" minlength="8" placeholder="min: 8 tekens">
             <span class="error">* <?php echo $wachtwoordError; ?></span><br><br>
             
-            Wachtwoord bevestigen <input type="password" id="passwordconfirm" name="passwordconfirm" maxlength="50" minlength="8" placeholder="max: 8 tekens">
+            Wachtwoord bevestigen <input type="password" id="passwordconfirm" name="passwordconfirm" maxlength="50" minlength="8" placeholder="min: 8 tekens">
             <span class="error">* <?php echo $bevestigWachtwoordError; ?></span><br><br>
             <span class="error">* <?php echo $onjuisteWachtwoordError; ?></span><br><br>
             
