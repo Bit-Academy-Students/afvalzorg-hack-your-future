@@ -43,12 +43,12 @@ CREATE TABLE user_instruction_signatures (
     accepted BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-INSERT INTO `locations` (`location`, `safety_instructions`) VALUES
-('Wieringermeer', 'dit is Wieringermeer. '),
-('Nauerna', 'dit is Nauerna. '),
-('Het Groene Schip', 'dit is Het Groene Schip. '),
-('De Liede', 'dit is De Liede. '),
-('Zeeasterweg', 'dit is Zeeasterweg. '),
-('Geldermalsen', 'dit is Geldermalsen. '),
-('Brunssum', 'dit is Brunssum. '),
-('Belvédère Maastricht', 'dit is Belvédère Maastricht. ');
+INSERT INTO `locations` (`location`, `safety_instructions`, `image_url`) VALUES
+('Wieringermeer', 'dit is Wieringermeer.', 'https://www.afvalzorg.nl/uploads/2021/07/Luchtfoto_WIE2021-scaled-e1674655716236-415x260.jpg'),
+('Nauerna', 'dit is Nauerna.', 'https://www.afvalzorg.nl/uploads/2026/06/Nauerna-5-5-2026-57-bewerkt-415x277.jpg'),
+('Het Groene Schip', 'dit is Het Groene Schip. ', 'https://www.afvalzorg.nl/uploads/2017/06/Groene-schip-5-5-2026-8-bewerkt-415x277.jpg'),
+('De Liede', 'dit is De Liede. ', 'https://www.afvalzorg.nl/uploads/2017/06/De-Liede-5-5-2026-42-bewerkt-415x277.jpg'),
+('Zeeasterweg', 'dit is Zeeasterweg. ', 'https://www.afvalzorg.nl/uploads/2026/06/Lelystad-23-april-2026-34-bewerkt-415x277.jpg'),
+('Geldermalsen', 'dit is Geldermalsen. ', 'https://www.afvalzorg.nl/uploads/2017/06/211176-415x311.jpg'),
+('Brunssum', 'dit is Brunssum. ', 'https://www.afvalzorg.nl/uploads/2017/06/Brunssum-1-10-2025-69-bewerkt-415x277.jpg'),
+('Belvédère Maastricht', 'dit is Belvédère Maastricht. ', 'https://www.afvalzorg.nl/uploads/2017/06/Maastricht-1-10-2025-18-bewerkt-415x277.jpg');
