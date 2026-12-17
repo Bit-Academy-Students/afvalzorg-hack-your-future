@@ -29,7 +29,11 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     
     if (isset($_POST['Ja'])) {
         $user_id = $_POST['user_id'];
-
+        $delete_user = $pdo->prepare("DELETE FROM users WHERE user_id = :id");
+        $delete_user->bindParam('id', $user_id);
+        $delete_user->execute();
+        header("location: admin_overview_page.php");
+        exit();
     }
 
     if (isset($_POST['Nee'])) {
@@ -55,7 +59,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     <div class="container">
         <form method="POST">
             <h1>Weet u zeker dat u het account van <?= $user_info['voornaam']?> <?= $user_info['achternaam'] ?> met de Email: <?= $user_info['E_MAIL'] ?> will verwijderen?</h1>
-            <input type="hidden" value="<?= $user_info['user_id'] ?>">
+            <input type="hidden" name="user_id" value="<?= $user_info['user_id'] ?>">
             <input type="submit" id="Ja" name="Ja" value="Ja">
             <input type="submit" id="Nee" name="Nee" value="Nee">
             </form>
