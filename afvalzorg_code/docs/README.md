@@ -30,3 +30,9 @@ helemaal onder aan kan je de activiteit van de gebruikers zien. je kan hier zien
 
 ### uitloggen
 rechts boven in de navbar zie je de uitlog knop, als je hier op drukt wordt je uitgelogt en wordt je terug gebracht naar de inlog pagina
+
+## waarom hebben we dit gemaakt
+we hebben dit gemaakt omdat de klant een website wou waarop medewerkers konden in en uit checken per locatie zodat dat makkelijker te overzien is. ze hadden gevraagt dat er een admin pagina werdt gemaakt waarop de werkgevers alle informatie van de locatie en de werknemers kan zien.
+
+## admin account
+er is een werkgever account gemaakt. de inlog gegevens zijn. email: testman@gmail.com , wachtwoord: testtest . je kan zelf een nieuw werkgever account maken en die verwijderen.
