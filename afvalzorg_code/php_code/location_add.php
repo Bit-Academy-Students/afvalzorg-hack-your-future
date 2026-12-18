@@ -1,4 +1,5 @@
 <?php
+// Dit bestand maakt een nieuwe locatie aan en kan een ingangsfoto uploaden.
 
 session_start();
 require_once("../database/db.php");

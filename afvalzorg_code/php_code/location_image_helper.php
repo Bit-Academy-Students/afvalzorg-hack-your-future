@@ -1,4 +1,5 @@
 <?php
+// Dit bestand bevat hulpfuncties voor het uploaden en verwijderen van locatie-afbeeldingen.
 
 function saveLocationImage(array $file): ?string
 {

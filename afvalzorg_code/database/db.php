@@ -1,4 +1,5 @@
 <?php
+// Dit bestand maakt verbinding met de database en stelt het PDO-object beschikbaar.
 
 $host = '127.0.0.1';
 $db = 'afvalzorg';

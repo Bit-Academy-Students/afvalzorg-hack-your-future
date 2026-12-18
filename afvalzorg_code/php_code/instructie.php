@@ -1,4 +1,5 @@
 <?php
+// Dit bestand toont locaties, veiligheidsinstructies en verwerkt de digitale ondertekening.
 
 session_start();
 
@@ -143,16 +144,20 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
     <title>Veiligheidsinstructie</title>
 
+    <script src="../js_code/script.js" defer></script>
     <script src="../js_code/instructie.js" defer></script>
     <link rel="stylesheet" href="../css_code/instructie.css">
 </head>
 
 <body id="body">
     <div class="navbar">
-    <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
-        <a href="admin_overview_page.php">admin pagina</a>
-    <?php } ?>
-        <div class="dropdown">
+        <nav class="page-nav">
+            <a href="home.php">Home</a>
+        <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
+            <a href="admin_overview_page.php">Admin pagina</a>
+        <?php } ?>
+        </nav>
+        <div id="languageSwitcher" class="dropdown language-switcher">
 
             <button class="dropbtn">taal v</button>
 

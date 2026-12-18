@@ -1,3 +1,5 @@
+-- Dit bestand maakt de tabellen en voorbeeldgegevens voor de Afvalzorg-applicatie aan.
+
 DROP DATABASE IF EXISTS afvalzorg;
 
 CREATE DATABASE afvalzorg

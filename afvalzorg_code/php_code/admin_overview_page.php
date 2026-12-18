@@ -1,4 +1,5 @@
 <?php
+// Dit bestand toont het beheerdersdashboard en verwerkt acties voor gebruikers en locaties.
 
 session_start();
 require_once("../database/db.php");
@@ -64,6 +65,7 @@ if (isset($_POST['delete_account'])) {
     <div class="navbar">
         <a class="brand" href="home.php">Afvalzorg <span>Admin</span></a>
         <nav>
+            <a href="home.php">Home</a>
             <a class="active" href="admin_overview_page.php">Dashboard</a>
             <a href="instructie.php">Locaties</a>
             <a href="Logout.php">Uitloggen</a>

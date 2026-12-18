@@ -1,4 +1,5 @@
 <?php
+// Dit bestand voegt een nieuw gebruikersaccount toe vanuit de beheeromgeving.
 
 require_once("../database/db.php");
 
@@ -125,6 +126,7 @@ if (isset($_POST['return'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
+    <script src="../js_code/script.js" defer></script>
     <link rel="stylesheet" href="../css_code/login.css">
 </head>
 

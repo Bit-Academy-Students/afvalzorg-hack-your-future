@@ -1,4 +1,5 @@
 <?php
+// Dit bestand toont de persoonlijke startpagina en de huidige locatie van de gebruiker.
 
 session_start();
 require_once('../database/db.php');
@@ -49,7 +50,7 @@ $is_checked_in = $current_location !== 'Niet op locatie';
             <?php } ?>
             <a href="Logout.php">Uitloggen</a>
         </nav>
-        <div class="dropdown">
+        <div id="languageSwitcher" class="dropdown language-switcher">
             <button class="dropbtn" type="button">Taal</button>
             <div class="dropdown-content">
                 <button id="btnNl" type="button">Nederlands</button>

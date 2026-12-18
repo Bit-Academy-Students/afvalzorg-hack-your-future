@@ -1,3 +1,5 @@
+/* De stijlen in dit bestand zijn voor de locatiekeuze, instructies en het popupvenster. */
+
 :root {
   --green-900: #12372a;
   --green-700: #1f6b4f;
@@ -42,6 +44,12 @@ body {
   color: var(--white);
   font-weight: 700;
   text-decoration: none;
+}
+
+.navbar .page-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .dropdown {

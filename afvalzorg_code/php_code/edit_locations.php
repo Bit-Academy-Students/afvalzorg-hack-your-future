@@ -1,4 +1,5 @@
 <?php
+// Dit bestand laat een beheerder een bestaande locatie aanpassen.
 
 session_start();
 require_once("../database/db.php");
@@ -84,6 +85,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>editing Product</title>
+        <script src="../js_code/script.js" defer></script>
         <link rel="stylesheet" href="../css_code/style.css">
         <link rel="stylesheet" href="../css_code/edit.css">
     </head>
