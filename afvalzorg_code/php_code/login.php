@@ -1,4 +1,5 @@
 <?php
+// Dit bestand controleert de logingegevens en stuurt gebruikers naar hun juiste pagina.
 
 session_start();
 
@@ -8,11 +9,6 @@ $emailError = "";
 $passwordError = "";
 $loginError = "";
 $registerError = "";
-$locationError = "";
-
-$statement = $pdo->prepare("SELECT * FROM locations");
-$statement->execute();
-$locations = $statement->fetchAll();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($_POST['email'])) {
@@ -29,31 +25,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $password = $_POST['password'];
     }
 
-    if (empty($_POST['location'])) {
-        $locationError = "Kies een locatie!";
-    } else {
-        $location = $_POST['location'];
-    }
-
-    $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
-    $statement->bindParam(':email', $email);
-    $statement->execute();
-    $user = $statement->fetch();
-
     if (
         empty($emailError) &&
         empty($passwordError) &&
         empty($loginError) &&
-        empty($registerError) &&
-        empty($locationError)
+        empty($registerError) 
     ) {
-        if ($user && password_verify($password, $user['password'])) {
-            $statement = $pdo->prepare("UPDATE users SET location = :location WHERE user_id = :user_id");
-            $statement->bindParam(':location', $location);
-            $statement->bindParam(':user_id', $user['user_id']);
-            $statement->execute();
-            
+        $statement = $pdo->prepare("SELECT * FROM users WHERE E_MAIL = :email");
+        $statement->execute([':email' => $email]);
+        $user = $statement->fetch();
 
+        if ($user && password_verify($password, $user['password'])) {
             if ($user['persoon'] == "werknemer") {
                 $_SESSION['loggedInWerknemer'] = $user['user_id'];
                 header("Location: instructie.php");
@@ -87,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <script src="../js_code/script.js" defer></script>
     <link rel="stylesheet" href="../css_code/login.css">
 </head>
 
@@ -100,24 +83,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div>
             <form method="POST">
                 email <input type="email" id="email" name="email">
-                <span class="error">* <?php echo $emailError; ?></span><br><br>
+                <span class="error"><?php echo $emailError; ?></span><br><br>
                 password <input type="password" id="password" name="password" maxlength="50" minlength="8">
                 <span class="error"><?php echo $passwordError;?></span><br><br>
-                Locatie <select name="location" id="location">
-                    <option value="">Kies een locatie</option>
-                    <?php foreach ($locations as $location) { ?>
-                        <option value="<?= $location['location'] ?>"><?= $location['location'] ?></option>
-                    <?php } ?>
-                </select>
-                <span class="error">* <?php echo $locationError; ?></span>
-                <span class="error">* <?php echo $passwordError; ?></span><br><br>
-                <span class="error">* <?php echo $loginError; ?></span><br><br>
+                <span class="error"><?php echo $loginError; ?></span><br><br>
                 <input type="submit" value="inloggen">
-                <span class="error">*<a href="register.php"> <?php echo $registerError; ?></a></span><br><br>
+                <span class="error"><a href="register.php"> <?php echo $registerError; ?></a></span><br><br>
             </form>
         </div>
         <button onclick="window.location.href='register.php'">Registreren</button>
     </div>
+    <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
 </body>
 
 </html>

@@ -1,3 +1,5 @@
+/* De stijlen in dit bestand zijn voor login-, registratie- en accountformulieren. */
+
 .navbar {
   background-color: #333;
   font-family: Arial;
@@ -47,4 +49,12 @@ select {
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
+}
+
+img.logo-image {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 100px;
+    height: auto;
 }

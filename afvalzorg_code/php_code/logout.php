@@ -1,4 +1,5 @@
 <?php
+// Dit bestand maakt de sessie leeg en stuurt de gebruiker terug naar de loginpagina.
 
 session_start();
 unset($_SESSION['loggedInWerknemer']);

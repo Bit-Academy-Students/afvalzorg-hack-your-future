@@ -1,3 +1,5 @@
+/* De stijlen in dit bestand zijn voor het formulier waarmee locaties worden toegevoegd. */
+
 .navbar {
   overflow: hidden;
   background-color: #333;
@@ -15,4 +17,30 @@
   background-color: #f9f9f9;
   border-radius: 10px;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container input,
+.container textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px;
+  box-sizing: border-box;
+}
+
+.container button.terug {
+    width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px;
+  box-sizing: border-box;
+}
+
+.container input[type="file"] {
+  padding: 8px;
+  background: white;
+}
+
+.form-help {
+  margin: -8px 0 16px;
+  color: #64766f;
+  font-size: 0.86rem;
 }

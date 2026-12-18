@@ -1,0 +1,54 @@
+/* De stijlen in dit bestand zijn voor de foutpagina. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #18302a;
+  background:
+    radial-gradient(circle at top right, rgba(57, 169, 107, 0.22), transparent 32%),
+    #f4f7f2;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.error-card {
+  width: min(560px, 100%);
+  padding: 48px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(18, 55, 42, 0.15);
+  text-align: center;
+}
+
+.error-code {
+  color: #39a96b;
+  font-size: clamp(4rem, 18vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+h1 {
+  margin: 18px 0 10px;
+  font-size: 2rem;
+}
+
+p {
+  margin: 0 0 26px;
+  color: #64766f;
+}
+
+a {
+  display: inline-block;
+  padding: 13px 20px;
+  color: white;
+  background: #1f6b4f;
+  border-radius: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}

@@ -1,104 +1,417 @@
+/* De stijlen in dit bestand zijn voor algemene pagina's, zoals Home en inchecken. */
+
+:root {
+  --green-900: #12372a;
+  --green-700: #1f6b4f;
+  --green-500: #39a96b;
+  --green-100: #e8f5ed;
+  --cream: #f4f7f2;
+  --ink: #18302a;
+  --muted: #64766f;
+  --white: #ffffff;
+  --red: #b43b3b;
+  --red-light: #fdeaea;
+  --shadow: 0 24px 60px rgba(18, 55, 42, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(57, 169, 107, 0.18), transparent 32%),
+    linear-gradient(180deg, var(--cream), #ffffff 76%);
+  font-family: Inter, Arial, sans-serif;
+}
+
 .navbar {
-  overflow: hidden;
-  background-color: #333;
-  font-family: Arial;
-  border-radius: 50px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 0 max(24px, calc((100% - 1240px) / 2));
+  background: rgba(18, 55, 42, 0.97);
+  box-shadow: 0 12px 34px rgba(18, 55, 42, 0.18);
+  backdrop-filter: blur(12px);
 }
 
-.navbar #navbarbegin{
-margin-left: 50px;
+.brand {
+  color: var(--white);
+  font-size: 1.14rem;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.navbar a {
-  float: left;
-  font-size: 16px;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
+.brand span {
+  color: #79d99d;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.navbar nav a {
+  padding: 10px 14px;
+  color: #dceae3;
+  border-radius: 9px;
+  font-weight: 700;
   text-decoration: none;
 }
 
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .dropdown {
-  float: right;
-  overflow: hidden;
-  margin-right: 80px;
+  position: relative;
 }
 
-.dropdown .dropbtn {
-  font-size: 16px;
-  border: none;
-  outline: none;
-  color: white;
-  padding: 14px 16px;
-  background-color: inherit;
-  font-family: inherit;
-  margin: 0;
-}
-
-.navbar a:hover, .dropdown:hover .dropbtn {
-  background-color: blue;
+.dropbtn {
+  padding: 10px 14px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .dropdown-content {
   display: none;
   position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  padding: 6px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: block;
 }
 
 .dropdown-content button {
-  float: none;
-  color: black;
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
   text-align: left;
-  width: 160px;
+  cursor: pointer;
 }
 
 .dropdown-content button:hover {
-  background-color: #ddd;
+  background: var(--green-100);
 }
 
-.dropdown:hover .dropdown-content {
-  display: block;
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0 110px;
 }
 
-.popup-overlay {
-  display: none; /* Standaard verborgen */
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  justify-content: center;
+.eyebrow,
+.card-label {
+  color: var(--green-700);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.welcome-panel {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 34px;
+}
+
+.welcome-panel h1,
+.check-header h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.welcome-panel p,
+.check-header p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.status-badge {
+  display: inline-flex;
   align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.popup-box {
-  background: white;
-  padding: 180px;
-  border-radius: 40px;
+.status-badge.checked-in {
+  color: var(--green-700);
+  background: var(--green-100);
+}
+
+.status-badge.checked-out {
+  color: #76590f;
+  background: #fff3d7;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(57, 169, 107, 0.13);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+
+.status-card,
+.info-card,
+.check-card {
+  background: var(--white);
+  border: 1px solid rgba(18, 55, 42, 0.09);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.status-card,
+.info-card {
+  padding: 30px;
+}
+
+.status-card h2,
+.info-card h2,
+.location-summary h2 {
+  margin: 10px 0;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: -0.035em;
+}
+
+.status-card p,
+.location-summary p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.primary-action {
+  display: inline-flex;
+  padding: 13px 19px;
+  color: var(--white);
+  background: var(--green-700);
+  border-radius: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.primary-action:hover {
+  transform: translateY(-2px);
+  background: var(--green-900);
+}
+
+.info-card dl {
+  margin: 24px 0 0;
+}
+
+.info-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid #e6ece8;
+}
+
+.info-card dt {
+  color: var(--muted);
+}
+
+.info-card dd {
+  margin: 0;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.check-shell {
+  max-width: 940px;
+}
+
+.check-header {
+  margin-bottom: 34px;
   text-align: center;
 }
 
-.taal-pop-up{
-  width: 100px;
-  height: 100px;
-  margin-top: 20p;
+.check-header p {
+  margin-right: auto;
+  margin-left: auto;
 }
 
-table {
-    border: 1px solid black; 
-    width: 500px;
-}
-th {
-    border: 1px solid black;
-    background-color: lightgray;
+.check-card {
+  padding: 34px;
 }
 
-td {
-    border: 1px solid black;
-    height: 50px;
+.location-summary {
+  padding: 26px;
+  background: var(--green-100);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.check-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.check-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 122px;
+  padding: 22px;
+  color: var(--white);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(18, 55, 42, 0.16);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 170ms ease, box-shadow 170ms ease;
+}
+
+.check-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(18, 55, 42, 0.22);
+}
+
+.check-button strong,
+.check-button small {
+  display: block;
+}
+
+.check-button strong {
+  font-size: 1.2rem;
+}
+
+.check-button small {
+  margin-top: 5px;
+  opacity: 0.82;
+}
+
+.button-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.incheck-button {
+  background: var(--green-700);
+}
+
+.outcheck-button {
+  background: var(--red);
+}
+
+.check-message {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  color: #8a2525;
+  background: var(--red-light);
+  border-radius: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+img.logo-image {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  width: 88px;
+  height: auto;
+  padding: 8px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(18, 55, 42, 0.15);
+  z-index: 20;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .navbar nav {
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+  }
+
+  .page-shell {
+    width: min(100% - 20px, 1120px);
+    padding-top: 48px;
+  }
+
+  .welcome-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-grid,
+  .check-form {
+    grid-template-columns: 1fr;
+  }
+
+  .check-card {
+    padding: 20px;
+  }
+
+  img.logo-image {
+    display: none;
+  }
 }

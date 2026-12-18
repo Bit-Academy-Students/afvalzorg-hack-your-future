@@ -1,9 +1,10 @@
 <?php
+// Dit bestand maakt verbinding met de database en stelt het PDO-object beschikbaar.
 
 $host = '127.0.0.1';
-$db = 'afvalzorg';
-$user = 'bit_academy';
-$pass = 'bit_academy';
+$db = 'st1738846992';
+$user = 'st1738846992';
+$pass = 'KvIJMoLZc6rR4Ww';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
