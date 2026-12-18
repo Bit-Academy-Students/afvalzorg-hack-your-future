@@ -5,6 +5,7 @@ session_start();
 
 require_once("../database/db.php");
 
+// checkt dat de gebruiker ingelogd is, als dat niet zo is worden ze teruggestuurd naar login
 if (
     !isset($_SESSION['loggedInWerknemer']) &&
     !isset($_SESSION['loggedInLeverancier']) &&
@@ -25,7 +26,7 @@ $melding = "";
 if (isset($_POST['select_location'])) {
 
     $selectedLocation = $_POST['select_location'];
-
+    // haalt de locatie data van de database
     $checkLocation = $pdo->prepare("
         SELECT *
         FROM locations

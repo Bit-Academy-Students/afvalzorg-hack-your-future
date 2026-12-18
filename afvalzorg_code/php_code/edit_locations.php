@@ -11,7 +11,8 @@ if (!isset($_SESSION['location_id'])) {
     exit();
 }
 $lo_id = $_SESSION['location_id'];
-    
+
+// haalt de nodige informatie uit de database
 $location_info = $pdo->prepare('SELECT * FROM locations WHERE locationid = :lo_id');
 $location_info->bindParam('lo_id', $lo_id);
 $location_info->execute();
@@ -21,6 +22,7 @@ if (!$location_info) {
     die("Locatie niet gevonden!");
 }
 
+// checkt de rol van de gebruiker
 if (!isset($_SESSION['loggedInWerkgever'])) {
     ?>
     <H1>U heeft geen toegang tot deze pagina!</H1>
@@ -31,6 +33,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     
     if (isset($_POST['opslaan'])) {
         if (!empty($_POST['location_name']) || !empty($_POST['safety'])) {
+            // haalt de informatie uit de form en zet het om in een normale variabele
             $name = trim($_POST['location_name'] ?? '');
             $safety_instructions = trim($_POST['safety'] ?? '');
             $image_url = trim($_POST['image_url'] ?? '');
@@ -38,10 +41,9 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
             $new_image_path = null;
             $remove_image = isset($_POST['remove_image']);
 
+            // checkt of de afbeelding link geldig is
             if (
-                $image_url !== ''
-                && (!filter_var($image_url, FILTER_VALIDATE_URL)
-                    || !in_array($image_scheme, ['http', 'https'], true))
+                $image_url !== '' && (!filter_var($image_url, FILTER_VALIDATE_URL) || !in_array($image_scheme, ['http', 'https'], true))
             ) {
                 die('De afbeelding-URL is ongeldig.');
             }
@@ -50,7 +52,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
                 $new_image_path = saveLocationImage($_FILES['location_image'] ?? []);
                 $stored_image = $new_image_path
                     ?? ($remove_image ? '' : ($image_url !== '' ? $image_url : $location_info['image_url']));
-
+                // de update query
                 $update_locations = $pdo->prepare(
                     "UPDATE locations
                      SET location = :location,
@@ -58,6 +60,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
                          image_url = :image_url
                      WHERE locationid = :lo_id"
                 );
+                // verbind de variabelen met de parameters
                 $update_locations->bindParam('location', $name);
                 $update_locations->bindParam('safety_instruction', $safety_instructions);
                 $update_locations->bindParam('image_url', $stored_image);
@@ -67,7 +70,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
                 if ($location_info['image_url'] !== $stored_image) {
                     deleteLocationImage($location_info['image_url']);
                 }
-
+                // stuurt de gebruiker terug naar de admin pagina nadat de locatie is veranderd
                 header("location: admin_overview_page.php");
                 exit();
             } catch (RuntimeException $error) {
@@ -94,7 +97,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     <div class="navbar">
 
     </div>
-
+    <!-- het formulier zelf -->
     <div class="container">
         <form method="POST" enctype="multipart/form-data">
             <h1>locatie informatie aanpassen</h1>

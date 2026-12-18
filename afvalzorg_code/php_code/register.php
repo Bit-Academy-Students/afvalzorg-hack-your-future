@@ -148,22 +148,29 @@ if (isset($_POST['return'])) {
         <form method="POST" novalidate>
             Voornaam <input type="text" name="voornaam" id="voornaam" value="<?= htmlspecialchars($formValues['voornaam']) ?>" required>
             <span class="error">* <?php echo $nameError; ?></span><br><br>
+
             Achternaam <input type="text" name="achternaam" id="achternaam" value="<?= htmlspecialchars($formValues['achternaam']) ?>" required>
             <span class="error">* <?php echo $lastnameError; ?></span><br><br>
-            e-mail <input type="email" name="email" id="email" value="<?= htmlspecialchars($formValues['email']) ?>" required>
+
+            e-mail <input type="email" name="email" id="email" value="<?= htmlspecialchars($formValues['email']) ?>" required placeholder="example@gmail.com">
             <span class="error">* <?php echo $emailError; ?></span><br><br>
-            telefoonnummer <input type="text" name="telefoonnummer" id="telefoonnummer" maxlength="16" value="<?= htmlspecialchars($formValues['telefoonnummer']) ?>" required>
+
+            telefoonnummer <input type="text" name="telefoonnummer" id="telefoonnummer" maxlength="16" value="<?= htmlspecialchars($formValues['telefoonnummer']) ?>" required placeholder="+310612345678">
             <span class="error">* <?php echo $phoneError; ?></span><br><br>
+
             Wie bent u? <br><br>
-            Werknemer <input type="radio" id="werknemer" name="persoon" value="werknemer" <?= $formValues['persoon'] === 'werknemer' ? 'checked' : '' ?> required><br>
+            Werknemer <input type="radio" id="werknemer" name="persoon" value="werknemer" <?= $formValues['persoon'] === 'werknemer' ? 'checked' : '' ?>><br>
             Leverancier <input type="radio" id="leverancier" name="persoon" value="leverancier" <?= $formValues['persoon'] === 'leverancier' ? 'checked' : '' ?>><br>
             Chauffeur <input type="radio" id="chauffeur" name="persoon" value="chauffeur" <?= $formValues['persoon'] === 'chauffeur' ? 'checked' : '' ?>><br>
             <span class="error">* <?php echo $persoonError; ?></span><br><br>
-            Wachtwoord <input type="password" id="password" name="password" maxlength="50" minlength="8" required>
+
+            Wachtwoord <input type="password" id="password" name="password" maxlength="50" minlength="8" required placeholder="Min: 8 tekens">
             <span class="error">* <?php echo $wachtwoordError; ?></span><br><br>
-            Wachtwoord bevestigen <input type="password" id="passwordconfirm" name="passwordconfirm" maxlength="50" minlength="8" required>
+
+            Wachtwoord bevestigen <input type="password" id="passwordconfirm" name="passwordconfirm" maxlength="50" minlength="8" required placeholder="Min:8 tekens">
             <span class="error">* <?php echo $bevestigWachtwoordError; ?></span><br><br>
             <span class="error">* <?php echo $onjuisteWachtwoordError; ?></span><br><br>
+
             <input type="submit" name="register" value="Registreren">
             <input type="submit" name="return" value="return">
         </form>
