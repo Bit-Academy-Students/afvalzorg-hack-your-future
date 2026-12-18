@@ -1,4 +1,5 @@
 <?php
+// Dit bestand laat een beheerder een bestaande gebruiker aanpassen.
 
 session_start();
 require_once("../database/db.php");
@@ -8,8 +9,9 @@ if (!isset($_SESSION['user_id'])) {
     <?php
     exit();
 }
+// haalt de benodigde informatie van de database
 $user_id = $_SESSION['user_id'];
-    
+
 $user_info = $pdo->prepare('SELECT * FROM users WHERE user_id = :user_id');
 $user_info->bindParam('user_id', $user_id);
 $user_info->execute();
@@ -28,12 +30,14 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
     }
     
     if (isset($_POST['opslaan'])) {
+        // haalt alle informatie uit het formulier en zet het om in normale variabelen voor gemak
             $first_name = $_POST['first_name'];
             $surname = $_POST['surname'];
             $email = $_POST['email'];
             $roll = $_POST['roll'];
             $phone_number = $_POST['phone_number'];
             $update_user = $pdo->prepare("UPDATE users SET voornaam = :Fname, achternaam = :Sname, E_MAIL = :EMAIL, persoon = :roll, telefoonnummer = :phone_number WHERE user_id = :user_id");
+            // verbind de variabelen met de parameters
             $update_user->bindParam('Fname', $first_name);
             $update_user->bindParam('Sname', $surname);
             $update_user->bindParam('EMAIL', $email);
@@ -51,6 +55,7 @@ if (!isset($_SESSION['loggedInWerkgever'])) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>editing Product</title>
+        <script src="../js_code/script.js" defer></script>
         <link rel="stylesheet" href="../css_code/style.css">
         <link rel="stylesheet" href="../css_code/edit.css">
     </head>

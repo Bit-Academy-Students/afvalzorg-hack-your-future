@@ -1,4 +1,5 @@
 <?php
+// Dit bestand controleert de logingegevens en stuurt gebruikers naar hun juiste pagina.
 
 session_start();
 
@@ -68,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <script src="../js_code/script.js" defer></script>
     <link rel="stylesheet" href="../css_code/login.css">
 </head>
 

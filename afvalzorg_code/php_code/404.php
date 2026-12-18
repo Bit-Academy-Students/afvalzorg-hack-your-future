@@ -1,4 +1,5 @@
 <?php
+// Dit bestand toont een vriendelijke foutpagina wanneer een pagina niet bestaat.
 http_response_code(404);
 ?>
 <!DOCTYPE html>
@@ -7,6 +8,7 @@ http_response_code(404);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Pagina niet gevonden</title>
+    <script src="../js_code/script.js" defer></script>
     <link rel="stylesheet" href="../css_code/error.css">
 </head>
 <body>

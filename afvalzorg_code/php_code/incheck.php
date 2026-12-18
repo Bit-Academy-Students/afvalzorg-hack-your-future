@@ -1,4 +1,5 @@
 <?php
+// Dit bestand verwerkt het in- en uitchecken van een gebruiker op een locatie.
 
 session_start();
 
@@ -183,6 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <title>In- en uitchecken - Afvalzorg</title>
 
+    <script src="../js_code/script.js" defer></script>
     <link rel="stylesheet" href="../css_code/style.css">
 
 </head>

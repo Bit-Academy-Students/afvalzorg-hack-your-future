@@ -1,9 +1,11 @@
 <?php
+// Dit bestand toont locaties, veiligheidsinstructies en verwerkt de digitale ondertekening.
 
 session_start();
 
 require_once("../database/db.php");
 
+// checkt dat de gebruiker ingelogd is, als dat niet zo is worden ze teruggestuurd naar login
 if (
     !isset($_SESSION['loggedInWerknemer']) &&
     !isset($_SESSION['loggedInLeverancier']) &&
@@ -24,7 +26,7 @@ $melding = "";
 if (isset($_POST['select_location'])) {
 
     $selectedLocation = $_POST['select_location'];
-
+    // haalt de locatie data van de database
     $checkLocation = $pdo->prepare("
         SELECT *
         FROM locations
@@ -143,16 +145,20 @@ if (isset($_POST['ondertekenen']) && $instructions) {
 
     <title>Veiligheidsinstructie</title>
 
+    <script src="../js_code/script.js" defer></script>
     <script src="../js_code/instructie.js" defer></script>
     <link rel="stylesheet" href="../css_code/instructie.css">
 </head>
 
 <body id="body">
     <div class="navbar">
-    <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
-        <a href="admin_overview_page.php">admin pagina</a>
-    <?php } ?>
-        <div class="dropdown">
+        <nav class="page-nav">
+            <a href="home.php">Home</a>
+        <?php if (isset($_SESSION['loggedInWerkgever'])) {?>
+            <a href="admin_overview_page.php">Admin pagina</a>
+        <?php } ?>
+        </nav>
+        <div id="languageSwitcher" class="dropdown language-switcher">
 
             <button class="dropbtn">taal v</button>
 

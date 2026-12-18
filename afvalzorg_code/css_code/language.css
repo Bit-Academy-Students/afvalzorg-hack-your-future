@@ -1,0 +1,61 @@
+/* De stijlen in dit bestand zorgen voor een vaste taalkeuze op elke pagina. */
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.language-switcher {
+  position: relative;
+  z-index: 200;
+  margin-left: auto;
+}
+
+.language-switcher .dropbtn {
+  min-width: 92px;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-switcher .dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(18, 55, 42, 0.18);
+}
+
+.language-switcher:hover .dropdown-content,
+.language-switcher:focus-within .dropdown-content {
+  display: block;
+}
+
+.language-switcher .dropdown-content button {
+  width: 100%;
+  padding: 10px 12px;
+  color: #18302a;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-switcher .dropdown-content button:hover {
+  background: #e8f5ed;
+}
+
+body > .language-switcher {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+}
