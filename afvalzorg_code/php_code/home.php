@@ -48,7 +48,7 @@ $is_checked_in = $current_location !== 'Niet op locatie';
                 <a href="admin_overview_page.php">Admin</a>
             <?php } ?>
             <a href="Logout.php">Uitloggen</a>
-        </nav>
+        </nav>i
         <div class="dropdown">
             <button class="dropbtn" type="button">Taal</button>
             <div class="dropdown-content">
