@@ -8,21 +8,20 @@ if (isset($_SESSION['loggedInWerkgever']) OR isset($_SESSION['loggedInWerknemer'
     } else {
         $login_succesful = 'no';
     }
-    
+// checkt of de login is gelukt zoniet wordt de gebruiker terug gestuurt naar de login pagina
 if ($login_succesful == 'no') {
     header("location: login.php");
     die();
 }
 
-$user_id = $_SESSION['loggedInWerkgever']
-    ?? $_SESSION['loggedInWerknemer']
-    ?? $_SESSION['loggedInChauffeur']
-    ?? $_SESSION['loggedInLeverancier'];
+$user_id = $_SESSION['loggedInWerkgever'] ?? $_SESSION['loggedInWerknemer'] ?? $_SESSION['loggedInChauffeur'] ?? $_SESSION['loggedInLeverancier'];
 
+// haalt alle benodigde informatie uit de database aan de hand van  de user id
 $user = $pdo->prepare('SELECT voornaam, achternaam, persoon, location FROM users WHERE user_id = :user_id');
 $user->execute([':user_id' => $user_id]);
 $user = $user->fetch();
 
+// als de gebruiker geen locatie heeft gekozen word er opgeslagen dat die niet op locatie is
 $current_location = $user['location'] ?? 'Niet op locatie';
 $is_checked_in = $current_location !== 'Niet op locatie';
 ?>
@@ -44,6 +43,7 @@ $is_checked_in = $current_location !== 'Niet op locatie';
         <nav>
             <a class="active" href="home.php">Home</a>
             <a href="instructie.php">Locatie</a>
+            <!-- als de gebruiker als werkgever is ingelogd is deze knop te zien -->
             <?php if (isset($_SESSION['loggedInWerkgever'])) { ?>
                 <a href="admin_overview_page.php">Admin</a>
             <?php } ?>

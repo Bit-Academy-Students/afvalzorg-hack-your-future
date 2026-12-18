@@ -20,7 +20,7 @@ $bevestigWachtwoordError = "";
 $onjuisteWachtwoordError = "";
 
 if (isset($_POST['register'])) {
-
+    //informatie verificatie
     if (empty($_POST['voornaam'])) {
         $nameError = "Naam kan niet leeg zijn!";
     } else {
@@ -52,7 +52,7 @@ if (isset($_POST['register'])) {
         $phoneError = "Telefoonnummer kan niet leeg zijn!";
     } else {
         $telefoonnummer = test_input($_POST['telefoonnummer']);
-
+        //checkt of de telefoonnummer aan een specifiek patroon voldoet
         $pattern = '/^\+[1-9][0-9]{3,14}$/';
 
         if (!preg_match($pattern, $telefoonnummer)) {
@@ -96,7 +96,7 @@ if (isset($_POST['register'])) {
         empty($bevestigWachtwoordError) &&
         empty($onjuisteWachtwoordError)
     ) {
-        echo "validates";
+        //voegt account toe aan database:
         $statement = $pdo->prepare("INSERT INTO users (voornaam, achternaam, E_MAIL, telefoonnummer, persoon, password) VALUES (:voornaam, :achternaam, :email, :telefoonnummer, :persoon, :password)");
         $statement->bindParam(':voornaam', $voornaam);
         $statement->bindParam(':achternaam', $achternaam);
@@ -112,6 +112,7 @@ if (isset($_POST['register'])) {
 }
 
 if (isset($_POST['return'])) {
+    //stuurt terug naar admin overview pagina als de gebruiker op return drukt
     header('location: admin_overview_page.php');
     exit();
 }
@@ -139,7 +140,7 @@ if (isset($_POST['return'])) {
         <form method="POST">
             Voornaam <input type="text" name="voornaam" id="voornaam">
             <span class="error">* <?php echo $nameError; ?></span><br><br>
-
+            
             Achternaam <input type="text" name="achternaam" id="achternaam">
             <span class="error">* <?php echo $lastnameError; ?></span><br><br>
             
@@ -149,6 +150,7 @@ if (isset($_POST['return'])) {
             telefoonnummer <input type="text" name="telefoonnummer" id="telefoonnummer" maxlength="16">
             <span class="error">* <?php echo $phoneError; ?></span><br><br>
             
+            <!-- roll selector -->
             Wie bent u? <br><br>
             Werknemer <input type="radio" id="werknemer" name="persoon" value="werknemer"><br>
             Leverancier <input type="radio" id="leverancier" name="persoon" value="leverancier"><br>
