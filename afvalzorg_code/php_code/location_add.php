@@ -81,7 +81,7 @@ if (isset($_POST['return'])) {
             <input type="file" id="location_image" name="location_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
             <p class="form-help">JPG, PNG of WebP, maximaal 5 MB. Een upload heeft voorrang op de URL.</p>
             <input type="submit" name="confirm" value="toevoegen">
-            <input type="submit" name="return" value="return">
+            <button class="terug" type="button" onclick="window.location.href='admin_overview_page.php'">terug</button>
         </form>
     </div>
     <img class="logo-image" src="../images/afvalzorg_logo.png" alt="Logo">
